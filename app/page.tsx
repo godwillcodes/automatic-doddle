@@ -223,14 +223,14 @@ export default async function Home() {
             </h1>
 
             <p className="co-thesis">
-              I build web platforms in Kenya — and then I <em>run</em> them.
+              I build and run web platforms in Kenya.
             </p>
           </div>
 
           <div className="co-hero-body">
             <div className="co-hero-copy">
               <p>
-                The four platforms below are all live, and I still run them, incidents included.
+                The four platforms below are all live, and I still handle their incidents.
               </p>
               <p>
                 I&rsquo;m Senior Engineer, Web Platform at{' '}

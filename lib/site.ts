@@ -57,7 +57,7 @@ export const site = {
   title: 'Godwill Barasa · Senior Software Engineer, Nairobi',
   // Under 160 characters so the result shows all of it; was 199 and cut.
   description:
-    'Godwill Barasa is a senior software engineer in Nairobi. He builds web platforms in Kenya and runs them — SpaceYako, Business Report, Khendo FM, COFEK.',
+    'Godwill Barasa is a senior software engineer in Nairobi. He builds and runs web platforms in Kenya: SpaceYako, Business Report, Khendo FM and COFEK.',
   locale: 'en_US',
   author: {
     name: 'Godwill Barasa',

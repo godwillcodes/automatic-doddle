@@ -9,7 +9,7 @@ import { employer, lockAndMercer, site } from './site'
 
 export const identity = {
   name: 'Godwill Barasa',
-  h1Line: 'I build web platforms in Kenya, and then I run them.',
+  h1Line: 'I build and run web platforms in Kenya.',
   summary:
     'Software engineer in Nairobi. I founded Lock & Mercer, a venture studio, and I run its technology.',
   stack: ['React', 'Next.js', 'Laravel', 'WordPress', 'TypeScript', 'Sanity', 'Vercel'],

@@ -144,9 +144,9 @@ export default function AboutPage() {
               <a href={lockAndMercer.url} rel="noopener" target="_blank">
                 Lock&nbsp;&amp;&nbsp;Mercer
               </a>
-              , a venture studio in Nairobi where he runs technology. He builds web
-              platforms for Kenyan audiences and then stays on to operate them, which
-              is the part of the job most of this site is about.
+              , a venture studio in Nairobi where he runs technology. He builds and
+              operates web platforms for Kenyan audiences, and most of this site is
+              about the operating.
             </p>
             <p>
               Four platforms carry his work. {platforms[0].name} is a property platform
@@ -161,14 +161,13 @@ export default function AboutPage() {
               was rebuilt to load well on the connections its readers have.
             </p>
             <p>
-              Running a platform after launch changes what gets built before it. On
-              SpaceYako no money moves between users, which removes escrow and
-              deposit disputes from the product entirely. On Business Report the
-              migration counted as finished when every indexed URL resolved or
-              redirected against the live site — and then certificate renewal lapsed
-              after the cutover, so the site looked down from outside while mail was
-              up throughout, which moved certificate issuance into the cutover itself
-              rather than the week after it.
+              Running these platforms has shaped how he builds them. On SpaceYako no
+              money moves between users, so there is no escrow and no deposit dispute
+              to handle. On Business Report the migration counted as finished only when
+              every indexed URL resolved or redirected on the live site. After the
+              cutover the certificate renewal lapsed, and the site looked down from
+              outside while mail stayed up. Certificate issuance is now part of the
+              cutover itself.
             </p>
             <p>
               {/* Only the first letter is lowered. A blanket toLowerCase turned
