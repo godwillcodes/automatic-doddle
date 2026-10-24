@@ -31,7 +31,7 @@ const jetbrains = JetBrains_Mono({
 // The browser chrome on a phone matches the page ground instead of
 // defaulting to white above an off-white page.
 export const viewport: Viewport = {
-  themeColor: '#f6f7f9',
+  themeColor: '#ffffff',
 }
 
 export const metadata: Metadata = {

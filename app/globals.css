@@ -3,36 +3,41 @@
 /*
  * godwillbarasa.com — design system (October 2026).
  *
- * Light, typographic, one family. A cool neutral ground, near-black ink, one
- * cobalt that means "this is clickable" and nothing else, and one green that
- * means "live" and nothing else. The two are never swapped: a reader should
- * be able to tell a link from a status at a glance, without reading either.
+ * Black and white. White ground, black ink, neutral greys for secondary text
+ * and rules, and nothing else: no hue anywhere in the interface, and the
+ * photographs are set in black and white to match.
+ *
+ * With no colour to lean on, links are told apart by underline, not hue:
+ * links in running text are always underlined, standalone links carry an
+ * arrow and a light underline, and anything clickable underlines on hover.
+ * Primary actions are solid black.
  *
  * Token NAMES are inherited from earlier designs so every Tailwind utility in
- * the components (bg-paper, text-ink, border-rule …) keeps resolving; the
- * values are new.
+ * the components (bg-paper, text-ink, text-accent …) keeps resolving; the
+ * values are now all neutral. accent, live and alert resolve to black.
  *
  * Contrast, measured against WCAG 2.x:
- *   on paper   #f6f7f9 — ink 18.2 · stone 8.1 · faint 5.0 · accent 7.2 · live 5.0
- *   on paper-2 #ffffff — ink 19.5 · stone 8.6 · faint 5.4 · accent 7.7 · live 5.4
- *   white on accent 7.7
+ *   on paper   #ffffff — ink 21.0 · ink-2 17.4 · stone 8.9 · faint 5.7
+ *   on paper-2 #f4f4f4 — ink 19.1 · ink-2 15.8 · stone 8.1 · faint 5.2
  * Every text token clears AA (4.5:1) on both surfaces.
  */
 @theme {
-  --color-paper: #f6f7f9;
-  --color-paper-2: #ffffff;
-  --color-ink: #0b0d10;
+  --color-paper: #ffffff;
+  /* Recessed surfaces: footer, panels, inline code, callouts. */
+  --color-paper-2: #f4f4f4;
+  --color-ink: #000000;
   /* Reading ink: long-form body copy, a step softer than headings. */
-  --color-ink-2: #22262c;
-  --color-stone: #474c55;
-  --color-faint: #656b75;
-  --color-rule: #e1e4e9;
-  --color-rule-dk: #c4c9d1;
-  --color-accent: #1f3fd6;
-  --color-accent-lo: #1a34b0;
-  --color-live: #127a49;
-  /* Form errors only. 6.1:1 on paper. */
-  --color-alert: #b42318;
+  --color-ink-2: #1a1a1a;
+  --color-stone: #4a4a4a;
+  --color-faint: #666666;
+  --color-rule: #e6e6e6;
+  --color-rule-dk: #c8c8c8;
+  /* Interactive, status and error roles, kept as names so the components
+     need no edits — all black now. */
+  --color-accent: #000000;
+  --color-accent-lo: #333333;
+  --color-live: #000000;
+  --color-alert: #000000;
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -146,7 +151,7 @@
   .meta-ink {
     color: var(--color-ink);
   }
-  /* A label that leads its line. Weight, not colour: cobalt is for links. */
+  /* A label that leads its line, set apart by weight. */
   .meta-accent {
     color: var(--color-ink);
     font-weight: 600;
@@ -169,7 +174,9 @@
   }
   a.meta-ink:hover,
   button.meta-ink:hover {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   .numeral {
@@ -259,7 +266,7 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Links and buttons — the only cobalt on the page                    */
+  /* Links and buttons — marked by underline and solid black, not hue  */
   /* ---------------------------------------------------------------- */
 
   .co-btn {
@@ -271,7 +278,7 @@
     padding: 0 20px;
     border: var(--rule-w) solid var(--color-rule-dk);
     border-radius: 999px;
-    background: var(--color-paper-2);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-size: 0.9375rem;
     font-weight: 500;
@@ -321,7 +328,8 @@
     font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: transparent;
+    text-decoration-color: var(--color-rule-dk);
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: text-decoration-color 0.2s var(--ease-editorial);
   }
@@ -330,9 +338,6 @@
   }
   .co-lnk.muted {
     color: var(--color-ink);
-  }
-  .co-lnk.muted:hover {
-    color: var(--color-accent);
   }
 
   /* Links inside running text. */
@@ -360,7 +365,7 @@
     font-weight: 600;
   }
 
-  /* Live status: green dot plus a word. Never cobalt. */
+  /* Live status: a dot plus the word, so it never relies on colour. */
   .co-dot {
     display: inline-block;
     flex: none;
@@ -430,7 +435,7 @@
     padding: 0 14px;
     border: var(--rule-w) solid var(--color-rule-dk);
     border-radius: 999px;
-    background: var(--color-paper-2);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-size: 0.875rem;
     font-weight: 500;
@@ -489,7 +494,7 @@
     border-radius: 999px;
     color: var(--color-stone);
     border: var(--rule-w) solid var(--color-rule);
-    background: var(--color-paper-2);
+    background: var(--color-paper);
   }
   .co-menu-social a:hover {
     color: var(--color-ink);
@@ -512,7 +517,7 @@
       padding: 8px var(--gutter) 28px;
       background: var(--color-paper);
       border-bottom: var(--rule-w) solid var(--color-rule);
-      box-shadow: 0 24px 40px -24px rgb(11 13 16 / 0.18);
+      box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.14);
     }
     .co-menu.is-open {
       display: block;
@@ -543,7 +548,9 @@
       letter-spacing: -0.02em;
     }
     .co-nav a[aria-current] {
-      color: var(--color-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
     }
     .co-menu .co-clock {
       display: block;
@@ -574,10 +581,10 @@
       font-size: 0.875rem;
     }
     .co-nav a:hover {
-      background: rgb(11 13 16 / 0.045);
+      background: rgb(0 0 0 / 0.05);
     }
     .co-nav a[aria-current] {
-      background: rgb(11 13 16 / 0.065);
+      background: rgb(0 0 0 / 0.07);
     }
     .co-menu .co-clock {
       padding-left: 20px;
@@ -723,6 +730,7 @@
     max-width: 340px;
   }
   .co-portrait img {
+    filter: grayscale(1);
     display: block;
     width: 100%;
     height: auto;
@@ -919,7 +927,9 @@
     line-height: 1.6;
   }
   .co-post:hover h3 {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .co-post-foot {
     display: flex;
@@ -977,9 +987,13 @@
     color: var(--color-faint);
     font-size: 0.875rem;
   }
-  .co-note:hover .co-note-title,
+  .co-note:hover .co-note-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
   .co-note:hover .arw {
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   .co-notes-foot {
     margin-top: 18px;
@@ -1092,7 +1106,7 @@
     margin-top: 4px;
   }
 
-  /* Photographs: in colour, at a size the 640px sources stay sharp at. */
+  /* Photographs: black and white, at a size the 640px sources stay sharp at. */
   .co-photos {
     display: grid;
     grid-auto-flow: column;
@@ -1119,6 +1133,7 @@
     }
   }
   .co-photo img {
+    filter: grayscale(1);
     display: block;
     width: 100%;
     height: auto;
@@ -1166,8 +1181,10 @@
     line-height: 1.4;
     transition: color 0.2s var(--ease-editorial);
   }
-  .co-faq-list summary:hover {
-    color: var(--color-accent);
+  .co-faq-list summary:hover > span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .co-faq-list .disc-mark {
     flex: none;
@@ -1247,7 +1264,9 @@
     gap: 2px 14px;
   }
   .co-archive-row:hover .co-archive-title {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   @media (min-width: 900px) {
     .co-archive-row {
@@ -1356,7 +1375,9 @@
     transition: color 0.2s var(--ease-editorial);
   }
   .co-foot-col a:hover {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .co-foot-col svg {
     width: 15px;
@@ -1419,6 +1440,7 @@
     max-width: 320px;
   }
   .co-about-portrait img {
+    filter: grayscale(1);
     display: block;
     width: 100%;
     height: auto;
@@ -1530,8 +1552,10 @@
       grid-row: 1;
     }
   }
-  .co-about-profiles a:hover {
-    color: var(--color-accent);
+  .co-about-profiles a:hover > span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .co-about-profiles .arw {
     color: var(--color-faint);
@@ -1669,7 +1693,9 @@
   }
   .co-stage-list a:hover .co-stage-title,
   .co-stage-list a:focus-visible .co-stage-title {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   /* An aside for scope statements and sourcing notes. */
@@ -1825,7 +1851,7 @@
     opacity: 1;
   }
   .co-code-anchor:hover {
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   .co-code-meaning {
     margin-top: 12px;

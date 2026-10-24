@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          background: '#f6f7f9',
+          background: '#ffffff',
           padding: '80px',
           fontFamily: 'sans-serif',
         }}
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
             fontSize: 80,
             fontWeight: 600,
             letterSpacing: '-0.03em',
-            color: '#0b0d10',
+            color: '#000000',
           }}
         >
           Godwill Barasa
@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
             marginTop: '24px',
             fontSize: 40,
             lineHeight: 1.3,
-            color: '#474c55',
+            color: '#4a4a4a',
             maxWidth: '900px',
           }}
         >
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             display: 'flex',
             marginTop: '56px',
             fontSize: 28,
-            color: '#474c55',
+            color: '#4a4a4a',
           }}
         >
           godwillbarasa.com

@@ -6,7 +6,7 @@ import { profiles } from '@/lib/person'
 import { site } from '@/lib/site'
 
 const FIELD =
-  'mt-2 w-full rounded-[8px] border border-rule-dk bg-paper-2 px-4 py-3 text-base text-ink transition-colors placeholder:text-faint hover:border-stone focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60'
+  'mt-2 w-full rounded-[8px] border border-rule-dk bg-paper px-4 py-3 text-base text-ink transition-colors placeholder:text-faint hover:border-stone focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60'
 
 /**
  * The contact page: the closing statement first, the form as the quiet
@@ -74,7 +74,7 @@ export default function Contact() {
                   {...(profile.me
                     ? { rel: 'me' }
                     : { target: '_blank', rel: 'noopener noreferrer me' })}
-                  className="text-right text-[0.9375rem] font-medium text-ink transition-colors hover:text-accent"
+                  className="text-right text-[0.9375rem] font-medium text-ink decoration-1 underline-offset-4 hover:underline"
                 >
                   {profile.href.replace('https://', '').replace(/\/$/, '')}
                 </a>

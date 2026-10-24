@@ -37,7 +37,7 @@ export default async function OpenGraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f6f7f9',
+          background: '#ffffff',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -47,16 +47,16 @@ export default async function OpenGraphImage({
             style={{
               display: 'flex',
               padding: '8px 20px',
-              border: '1px solid #c4c9d1',
+              border: '1px solid #c8c8c8',
               borderRadius: '999px',
               fontSize: 22,
-              color: '#474c55',
+              color: '#4a4a4a',
             }}
           >
             {category}
           </div>
           {readingTime ? (
-            <div style={{ display: 'flex', fontSize: 22, color: '#474c55' }}>
+            <div style={{ display: 'flex', fontSize: 22, color: '#4a4a4a' }}>
               {readingTime} min read
             </div>
           ) : null}
@@ -69,7 +69,7 @@ export default async function OpenGraphImage({
             fontWeight: 600,
             lineHeight: 1.1,
             letterSpacing: '-0.03em',
-            color: '#0b0d10',
+            color: '#000000',
             maxWidth: '1000px',
           }}
         >
@@ -81,14 +81,14 @@ export default async function OpenGraphImage({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '2px solid #0b0d10',
+            borderTop: '2px solid #000000',
             paddingTop: '32px',
           }}
         >
-          <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: '#0b0d10' }}>
+          <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: '#000000' }}>
             Godwill Barasa
           </div>
-          <div style={{ display: 'flex', fontSize: 26, color: '#1f3fd6' }}>
+          <div style={{ display: 'flex', fontSize: 26, color: '#000000' }}>
             godwillbarasa.com
           </div>
         </div>

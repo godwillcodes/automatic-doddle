@@ -3,7 +3,9 @@ import Image from 'next/image'
 import { photographs } from '@/lib/person'
 
 /**
- * The photographs, in colour and as shot.
+ * The photographs, in black and white to match the rest of the site. The
+ * grayscale is a CSS filter, so the source files keep their colour and the
+ * treatment can be lifted in one rule.
  *
  * The sources are 640px square, so the strip is sized to keep them sharp: five
  * across at desktop width is about 230 CSS pixels each, inside what a 2x

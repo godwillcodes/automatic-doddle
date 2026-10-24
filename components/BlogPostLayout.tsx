@@ -133,7 +133,7 @@ export default function BlogPostLayout({
                   className="group border-t border-rule-dk pb-8 pt-6"
                 >
                   <p className="meta">{related.category.title}</p>
-                  <h3 className="mt-3 text-[clamp(1.1875rem,1.6vw,1.375rem)] leading-snug tracking-[-0.02em] transition-colors group-hover:text-accent">
+                  <h3 className="mt-3 text-[clamp(1.1875rem,1.6vw,1.375rem)] leading-snug tracking-[-0.02em] decoration-1 underline-offset-4 group-hover:underline">
                     {related.title}
                   </h3>
                   <p className="prose-body mt-3 text-[0.9375rem]">{related.excerpt}</p>

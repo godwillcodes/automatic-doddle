@@ -125,7 +125,9 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
         const html = highlighted[value._key]
         if (!html) return null
         return (
-          <figure className="group relative my-9 overflow-hidden rounded-[8px]">
+          <figure className="group relative my-9 overflow-hidden rounded-[8px] grayscale">
+            {/* Monochrome like the rest of the site: the filter drops the
+                theme's hues and keeps its contrast steps between tokens. */}
             <figcaption className="flex items-center justify-between bg-[#22272e] px-4 py-2.5">
               <span className="font-mono text-xs text-white/60">
                 {value.filename || languageLabel(value.language)}

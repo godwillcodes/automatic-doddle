@@ -69,17 +69,17 @@ export default function ReadArticle({ title, text }: ReadArticleProps) {
       </p>
       <div className="flex gap-1.5">
         {state === 'idle' ? (
-          <button type="button" onClick={play} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
+          <button type="button" onClick={play} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
             Play
           </button>
         ) : (
           <>
             {state === 'playing' ? (
-              <button type="button" onClick={pause} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
+              <button type="button" onClick={pause} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
                 Pause
               </button>
             ) : (
-              <button type="button" onClick={resume} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
+              <button type="button" onClick={resume} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
                 Resume
               </button>
             )}

@@ -55,7 +55,7 @@ export default function ShareButtons({ title, url, description, compact }: Share
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="meta meta-ink transition-colors hover:text-accent-lo"
+              className="meta meta-ink"
             >
               {link.label}
             </a>
@@ -65,7 +65,7 @@ export default function ShareButtons({ title, url, description, compact }: Share
           <button
             type="button"
             onClick={handleCopy}
-            className="meta meta-ink transition-colors hover:text-accent-lo"
+            className="meta meta-ink"
           >
             {copied ? 'Copied ✓' : 'Copy link'}
           </button>
@@ -79,7 +79,7 @@ export default function ShareButtons({ title, url, description, compact }: Share
                   // The user dismissed the share sheet. Not an error.
                 })
               }}
-              className="meta meta-ink transition-colors hover:text-accent-lo"
+              className="meta meta-ink"
             >
               Share…
             </button>
