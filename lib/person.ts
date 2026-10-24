@@ -71,9 +71,9 @@ export const platforms: Platform[] = [
     role: 'Property platform for Kenya, owned and operated by Lock & Mercer',
     url: 'https://www.spaceyako.com',
     account: [
-      'The decision that shaped everything else: agents pay to list, seekers never pay, and no money moves between users. That rules out escrow, rules out disputes over deposits, and keeps the platform out of the flow of funds entirely.',
-      'Verification was the harder call. Standing is computed from the expiry date on an agent\'s practising certificate rather than stored as a flag, so the badge disappears when the certificate does and nobody has to remember to remove it. A verification that never gets withdrawn is decoration, not verification.',
-      'What I got wrong first: the fraud here is not invented copy, it is stolen photographs. Text screening cannot see that at all. The fix was perceptual hashing, and the threshold is set by which mistake costs more rather than by accuracy.',
+      'Agents pay to list, seekers never pay, and no money moves between users. Because the platform never holds funds, there is no escrow to run and no deposit dispute to settle.',
+      'Verification was the harder call. Agent standing is computed from the expiry date on the practising certificate instead of being stored as a flag, so the badge comes off on the day the certificate lapses.',
+      'What I got wrong first: I expected fraud in listing text, and it turned out to be stolen photographs, which text screening cannot see. The fix was perceptual hashing, with the match threshold set by which kind of mistake costs more.',
     ],
     caseStudy: `${lockAndMercer.url}/ventures/spaceyako`,
     caseStudyLabel: 'The venture, at Lock & Mercer',
@@ -84,8 +84,8 @@ export const platforms: Platform[] = [
     role: 'Independent Kenyan business publication',
     url: 'https://www.businessreport.co.ke',
     account: [
-      'I rebuilt it as a server-rendered newsroom and carried the archive across on a redirect map verified against production. The map is the deliverable: every indexed URL either resolves or redirects, and the check runs against the live site, not a spreadsheet.',
-      'What went wrong first: after the cutover, certificate renewal lapsed. Mail was up the whole time, but to everyone on the outside it looked down. The fault was the certificate, not DNS. I now treat certificate issuance as part of the cutover itself, not a thing that follows it.',
+      'I rebuilt it as a server-rendered newsroom and moved the archive across on a redirect map. The migration was signed off only when every indexed URL resolved or redirected, checked against the live site.',
+      'What went wrong: after the cutover, certificate renewal lapsed. Mail stayed up the whole time, but from outside the site looked down, and the cause was the certificate rather than DNS. Certificate issuance is now a step in the cutover itself.',
     ],
     caseStudy: `${lockAndMercer.url}/work/business-report`,
     caseStudyLabel: 'The full case study, at Lock & Mercer',
@@ -96,7 +96,7 @@ export const platforms: Platform[] = [
     role: 'Radio station across Western Kenya and the North Rift',
     url: 'https://www.khendofm.co.ke',
     account: [
-      'Migrated off WordPress. The part I care about: the site reads on-air state and now-playing from the broadcast itself. A station site that says what is playing because someone typed it into a CMS is wrong within the hour. One that reads the broadcast cannot drift.',
+      'Migrated off WordPress. The site reads now-playing and on-air state from the broadcast stream instead of a field someone edits in a CMS.',
     ],
     caseStudy: `${lockAndMercer.url}/work/khendo-fm`,
     caseStudyLabel: 'The full case study, at Lock & Mercer',
@@ -107,7 +107,7 @@ export const platforms: Platform[] = [
     role: 'Consumers Federation of Kenya',
     url: 'https://cofek.africa',
     account: [
-      'A rebuild of cofek.africa. The constraint that mattered: the audience is on the connection people actually have, not the one in a device lab. Everything about the build follows from taking that seriously.',
+      'A rebuild of cofek.africa. The performance budget is set and measured on a 3G connection, because that is closer to how its readers browse than a device lab.',
     ],
     caseStudy: `${lockAndMercer.url}/work/cofek`,
     caseStudyLabel: 'The full case study, at Lock & Mercer',
@@ -125,9 +125,9 @@ export const platforms: Platform[] = [
  */
 export const archive = {
   heading: 'The engineering record',
-  lede: 'Long-form technical writing, published here rather than on the studio site. Mostly M-Pesa and the Daraja API, because in Kenya the payment rail is where platforms actually break.',
+  lede: 'Long-form technical writing lives here; shorter notes go on the studio site. Most of it covers M-Pesa and the Daraja API, because payments are where Kenyan platforms most often break.',
   bridge:
-    'Kenyan platforms live or die on the payment rail and on whether a stranger can believe what they are looking at. These are working notes on both: M-Pesa and the Daraja API in production, and the verification and screening that sits behind SpaceYako.',
+    'Working notes on two things Kenyan platforms depend on: taking payment reliably, and getting a stranger to trust a listing. That means M-Pesa and the Daraja API in production, and the verification and screening behind SpaceYako.',
 }
 
 export interface Note {
@@ -144,27 +144,27 @@ export interface Note {
 export const notes: Note[] = [
   {
     title: 'The redirect map is the deliverable',
-    line: 'Why a migration is finished when the map verifies against production, not when the new site is up.',
+    line: 'Signing off a migration only when every old URL resolves or redirects on the live site.',
     href: `${lockAndMercer.url}/notes/redirect-map-is-the-deliverable`,
   },
   {
     title: 'M-Pesa phone numbers are personal data',
-    line: 'The number that pays is the number that identifies, and what that obliges a platform to do.',
+    line: 'The phone number on a payment identifies a person, and needs handling to match.',
     href: `${lockAndMercer.url}/notes/mpesa-phone-numbers-are-personal-data`,
   },
   {
     title: 'A badge is only worth what removes it',
-    line: 'Verification that cannot be withdrawn is decoration. The withdrawal path is the product.',
+    line: 'Why a verification badge needs a way to come off by itself.',
     href: `${lockAndMercer.url}/notes/a-badge-is-worth-what-removes-it`,
   },
   {
     title: 'The cutover runbook nobody writes',
-    line: 'DNS, certificates and mail during a migration: the hour where most cutovers actually fail.',
+    line: 'DNS, certificates and mail during a migration, in the order that keeps a business trading.',
     href: `${lockAndMercer.url}/notes/the-cutover-runbook`,
   },
   {
     title: 'You are paying twice to resize the same image',
-    line: 'Where image pipelines quietly double their cost, and how to notice.',
+    line: 'Where image pipelines duplicate work, and what it costs per month.',
     href: `${lockAndMercer.url}/notes/paying-twice-to-resize-the-same-image`,
   },
   {
@@ -174,7 +174,7 @@ export const notes: Note[] = [
   },
   {
     title: 'Building for the connection people actually have',
-    line: 'Designing for the network conditions of the audience you have, not the office you sit in.',
+    line: 'Designing for the median Kenyan mobile connection.',
     href: `${lockAndMercer.url}/notes/building-for-the-connection-people-actually-have`,
   },
 ]
