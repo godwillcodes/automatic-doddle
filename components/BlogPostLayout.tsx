@@ -49,12 +49,11 @@ export default function BlogPostLayout({
     <article className="bg-paper text-ink">
       <ReadingProgress />
 
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        {/* Issue header */}
-        <header className="rule-b pb-10 pt-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-8">
+      <div className="co-wrap">
+        <header className="rule-b pb-[clamp(36px,5vw,56px)] pt-[clamp(28px,4vw,48px)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-[clamp(32px,5vw,56px)]">
             <Link href="/blog" className="meta meta-ink">
-              ← Field notes
+              <span aria-hidden="true">←</span> All writing
             </Link>
             <p className="meta">
               {/*
@@ -81,9 +80,13 @@ export default function BlogPostLayout({
             </p>
           </div>
 
-          <h1 className="display max-w-4xl text-[clamp(2rem,5vw,3.8rem)]">{post.title}</h1>
+          <h1 className="display max-w-4xl text-[clamp(2.125rem,5vw,3.75rem)] tracking-[-0.035em]">
+            {post.title}
+          </h1>
 
-          <p className="prose-body mt-6 max-w-3xl text-[1.05rem]">{post.excerpt}</p>
+          <p className="mt-6 max-w-[60ch] text-[clamp(1.0625rem,0.6vw+0.95rem,1.25rem)] leading-[1.55] text-ink-2">
+            {post.excerpt}
+          </p>
 
           <div className="meta mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <span className="meta-ink">{post.author.name}</span>
@@ -94,7 +97,7 @@ export default function BlogPostLayout({
           </div>
         </header>
 
-        <div className="py-10 lg:grid lg:grid-cols-12 lg:gap-14">
+        <div className="py-[clamp(40px,5vw,64px)] lg:grid lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-8">
             {readableText ? <ReadArticle title={post.title} text={readableText} /> : null}
 
@@ -117,22 +120,23 @@ export default function BlogPostLayout({
       </div>
 
       {relatedPosts.length > 0 && (
-        <div className="rule-t">
-          <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
-            <p className="meta mb-8">
-              <span className="meta-accent">Related</span> — from the same notebook
-            </p>
-            <div className="grid gap-10 sm:grid-cols-2">
+        <div className="border-t border-rule bg-paper-2">
+          <div className="co-wrap py-[clamp(56px,7vw,96px)]">
+            <h2 className="display mb-8 text-[clamp(1.5rem,2.6vw,2rem)] tracking-[-0.03em]">
+              Related
+            </h2>
+            <div className="grid gap-x-10 sm:grid-cols-2">
               {relatedPosts.map((related) => (
-                <Link key={related.slug} href={`/blog/${related.slug}`} className="group rule-t pt-6">
+                <Link
+                  key={related.slug}
+                  href={`/blog/${related.slug}`}
+                  className="group border-t border-rule-dk pb-8 pt-6"
+                >
                   <p className="meta">{related.category.title}</p>
-                  <h3 className="display mt-3 text-[clamp(1.2rem,2.2vw,1.6rem)] transition-colors group-hover:text-stone">
+                  <h3 className="mt-3 text-[clamp(1.1875rem,1.6vw,1.375rem)] leading-snug tracking-[-0.02em] transition-colors group-hover:text-accent">
                     {related.title}
                   </h3>
-                  <p className="prose-body mt-3 text-sm">{related.excerpt}</p>
-                  <p className="meta meta-ink mt-4">
-                    Read article <span className="text-accent-lo">→</span>
-                  </p>
+                  <p className="prose-body mt-3 text-[0.9375rem]">{related.excerpt}</p>
                 </Link>
               ))}
             </div>

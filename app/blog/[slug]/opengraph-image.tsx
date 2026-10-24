@@ -37,7 +37,7 @@ export default async function OpenGraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f4f2ed',
+          background: '#f6f7f9',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -47,18 +47,16 @@ export default async function OpenGraphImage({
             style={{
               display: 'flex',
               padding: '8px 20px',
-              border: '1px solid #cec8bc',
+              border: '1px solid #c4c9d1',
               borderRadius: '999px',
               fontSize: 22,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#5f5c56',
+              color: '#474c55',
             }}
           >
             {category}
           </div>
           {readingTime ? (
-            <div style={{ display: 'flex', fontSize: 22, color: '#5f5c56' }}>
+            <div style={{ display: 'flex', fontSize: 22, color: '#474c55' }}>
               {readingTime} min read
             </div>
           ) : null}
@@ -71,7 +69,7 @@ export default async function OpenGraphImage({
             fontWeight: 600,
             lineHeight: 1.1,
             letterSpacing: '-0.03em',
-            color: '#101012',
+            color: '#0b0d10',
             maxWidth: '1000px',
           }}
         >
@@ -83,14 +81,14 @@ export default async function OpenGraphImage({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '2px solid #e3a102',
+            borderTop: '2px solid #0b0d10',
             paddingTop: '32px',
           }}
         >
-          <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: '#101012' }}>
+          <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: '#0b0d10' }}>
             Godwill Barasa
           </div>
-          <div style={{ display: 'flex', fontSize: 26, color: '#855e00' }}>
+          <div style={{ display: 'flex', fontSize: 26, color: '#1f3fd6' }}>
             godwillbarasa.com
           </div>
         </div>

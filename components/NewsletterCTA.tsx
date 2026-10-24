@@ -29,17 +29,18 @@ export default function NewsletterCTA() {
   }
 
   return (
-    <aside aria-label="Newsletter" className="rule-t rule-b mt-14 py-8">
-      <p className="meta">
-        <span className="meta-accent">Dispatch</span> — new field notes, by email
-      </p>
+    <aside
+      aria-label="Newsletter"
+      className="mt-14 rounded-[8px] border border-rule bg-paper-2 p-[clamp(20px,3vw,32px)]"
+    >
+      <p className="text-[1.0625rem] font-semibold tracking-[-0.01em]">New field notes, by email</p>
 
       {status === 'success' ? (
         <p className="prose-body mt-4" role="status">
           Subscribed. New pieces will find you.
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-5 flex max-w-md items-baseline gap-4">
+        <form onSubmit={handleSubmit} className="mt-4 flex max-w-md flex-wrap items-center gap-3">
           {/* Honeypot: hidden from people, tempting to bots. */}
           <input
             type="text"
@@ -60,20 +61,20 @@ export default function NewsletterCTA() {
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'loading'}
             placeholder="you@example.com"
-            className="rule-b w-full border-0 bg-transparent py-2 text-base text-ink placeholder:text-stone/60 focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 basis-56 rounded-full border border-rule-dk bg-paper px-4 text-base text-ink placeholder:text-faint focus:border-accent focus:outline-none"
           />
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="meta meta-ink shrink-0 transition-colors hover:text-accent-lo disabled:opacity-50"
+            className="co-btn primary shrink-0"
           >
-            {status === 'loading' ? 'Sending…' : 'Subscribe →'}
+            {status === 'loading' ? 'Sending…' : 'Subscribe'}
           </button>
         </form>
       )}
 
       {status === 'error' ? (
-        <p className="meta mt-3 text-accent-lo" role="alert">
+        <p className="meta mt-3 text-alert" role="alert">
           That didn&apos;t go through — check the address and try again.
         </p>
       ) : (

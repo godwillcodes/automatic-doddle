@@ -1,5 +1,5 @@
-import type { Metadata } from 'next'
-import { DM_Sans, IBM_Plex_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google'
 
 import './globals.css'
 import Header from '@/components/Header'
@@ -7,24 +7,32 @@ import Footer from '@/components/Footer'
 import { primaryPhotograph } from '@/lib/person'
 import { absoluteUrl, site, siteUrl } from '@/lib/site'
 
-// DM Sans variable — the one face the whole site is set in. Optical sizing
-// gives display sizes and body text different cuts of the same family, which
-// is what lets a single font carry both the namemark and the prose.
-const dmSans = DM_Sans({
-  variable: '--font-dm-sans',
+// Schibsted Grotesk, variable 400–900 — the one face the whole site is set
+// in. A grotesk drawn for a newsroom, so it holds at 96px on the name and at
+// 13px on a date without needing a second family to do either job.
+const schibsted = Schibsted_Grotesk({
+  variable: '--font-schibsted',
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
   display: 'swap',
   preload: true,
 })
 
-const plexMono = IBM_Plex_Mono({
-  variable: '--font-plex-mono',
+// Code only: article snippets, the Daraja result codes. Not preloaded — most
+// pages never set a character in it.
+const jetbrains = JetBrains_Mono({
+  variable: '--font-jetbrains',
   subsets: ['latin'],
   weight: ['400', '500'],
   display: 'swap',
+  preload: false,
 })
+
+// The browser chrome on a phone matches the page ground instead of
+// defaulting to white above an off-white page.
+export const viewport: Viewport = {
+  themeColor: '#f6f7f9',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -92,7 +100,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${plexMono.variable} scroll-smooth`}
+      className={`${schibsted.variable} ${jetbrains.variable}`}
     >
       <body className="bg-paper text-ink antialiased">
         {/* React hoists this into <head>. It lives here rather than in
@@ -107,7 +115,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:bg-accent focus:px-4 focus:py-2 focus:text-[#14100d]"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>

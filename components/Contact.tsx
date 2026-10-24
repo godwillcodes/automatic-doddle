@@ -6,7 +6,7 @@ import { profiles } from '@/lib/person'
 import { site } from '@/lib/site'
 
 const FIELD =
-  'w-full border-0 rule-b bg-transparent py-3 text-base text-ink placeholder:text-stone/60 focus:outline-none focus-visible:outline-none'
+  'mt-2 w-full rounded-[8px] border border-rule-dk bg-paper-2 px-4 py-3 text-base text-ink transition-colors placeholder:text-faint hover:border-stone focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60'
 
 /**
  * The contact page: the closing statement first, the form as the quiet
@@ -37,14 +37,17 @@ export default function Contact() {
   }
 
   return (
-    <section aria-labelledby="contact-heading" className="mx-auto max-w-7xl px-6 sm:px-8">
+    <section aria-labelledby="contact-heading" className="co-wrap">
       <div className="sec-head rule-t">
         <p className="meta">
           <span className="meta-accent">Contact</span>
         </p>
       </div>
 
-      <h1 id="contact-heading" className="display max-w-4xl text-[clamp(2.1rem,5.5vw,4.4rem)]">
+      <h1
+        id="contact-heading"
+        className="display max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] tracking-[-0.04em]"
+      >
         One address. It reaches me.
       </h1>
       <p className="prose-body mt-6">
@@ -54,13 +57,14 @@ export default function Contact() {
 
       <a
         href={`mailto:${site.author.email}`}
-        className="display mt-8 inline-block break-all text-[clamp(1.3rem,4vw,2.4rem)] underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent-lo"
+        className="mt-8 inline-block break-all text-[clamp(1.375rem,3.4vw,2.25rem)] font-medium tracking-[-0.02em] text-accent underline decoration-accent/30 decoration-[1.5px] underline-offset-8 transition-colors hover:decoration-accent"
       >
         {site.author.email}
       </a>
 
-      <div className="mt-14 grid gap-12 pb-[clamp(3rem,6vw,5rem)] lg:grid-cols-12">
+      <div className="mt-[clamp(56px,7vw,96px)] grid gap-12 border-t border-rule-dk pt-10 pb-[clamp(80px,10vw,136px)] lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
+          <h2 className="meta mb-4">Profiles</h2>
           <ul className="stack-col max-w-md">
             {profiles.map((profile) => (
               <li key={profile.href}>
@@ -70,7 +74,7 @@ export default function Contact() {
                   {...(profile.me
                     ? { rel: 'me' }
                     : { target: '_blank', rel: 'noopener noreferrer me' })}
-                  className="text-right text-sm transition-colors hover:text-accent-lo"
+                  className="text-right text-[0.9375rem] font-medium text-ink transition-colors hover:text-accent"
                 >
                   {profile.href.replace('https://', '').replace(/\/$/, '')}
                 </a>
@@ -80,17 +84,17 @@ export default function Contact() {
         </div>
 
         <div className="lg:col-span-7">
-          <p className="meta mb-6">Or write here</p>
+          <h2 className="meta mb-6">Or write here</h2>
 
           {status === 'sent' ? (
-            <div className="rule-t rule-b py-10" role="status">
+            <div className="rounded-[8px] border border-rule bg-paper-2 p-8" role="status">
               <p className="display text-xl">Received.</p>
               <p className="prose-body mt-2 text-sm">
                 Your message is in. Expect a reply at the address you gave.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="max-w-xl space-y-6">
+            <form onSubmit={handleSubmit} className="max-w-xl space-y-5">
               {/* Honeypot: hidden from people, tempting to bots. */}
               <input
                 type="text"
@@ -153,7 +157,7 @@ export default function Contact() {
               </div>
 
               {status === 'error' ? (
-                <p className="meta text-accent-lo" role="alert">
+                <p className="meta text-alert" role="alert">
                   Something went wrong. Email {site.author.email} directly.
                 </p>
               ) : null}
@@ -161,9 +165,9 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="meta meta-ink rule-t rule-b inline-block px-1 py-3 transition-colors hover:text-accent-lo disabled:opacity-50"
+                className="co-btn primary"
               >
-                {status === 'sending' ? 'Sending…' : 'Send →'}
+                {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
             </form>
           )}

@@ -10,9 +10,9 @@ import { slugify } from '@/lib/slug'
 import CopyCodeButton from './CopyCodeButton'
 
 const CALLOUT_TONES = {
-  note: { Icon: Info, ring: 'border-rule bg-paper-2/50', icon: 'text-stone' },
-  tip: { Icon: Lightbulb, ring: 'border-rule bg-paper-2/50', icon: 'text-accent-lo' },
-  warning: { Icon: TriangleAlert, ring: 'border-accent-lo/40 bg-paper-2/50', icon: 'text-accent-lo' },
+  note: { Icon: Info, ring: 'border-rule bg-paper-2', icon: 'text-stone' },
+  tip: { Icon: Lightbulb, ring: 'border-rule bg-paper-2', icon: 'text-ink' },
+  warning: { Icon: TriangleAlert, ring: 'border-alert/30 bg-paper-2', icon: 'text-alert' },
 } as const
 
 function Heading({
@@ -40,7 +40,7 @@ function Heading({
       {children}
       <a
         href={`#${id}`}
-        className="ml-2 align-middle text-rule opacity-0 transition-opacity duration-200 hover:text-accent-lo group-hover:opacity-100 no-underline"
+        className="ml-2 align-middle text-faint opacity-0 transition-opacity duration-200 hover:text-accent group-hover:opacity-100 focus-visible:opacity-100 no-underline"
         aria-label={text ? `Link to section: ${text}` : 'Link to this section'}
       >
         #
@@ -66,12 +66,12 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
       h3: ({ children }) => <Heading level={3}>{children}</Heading>,
       h4: ({ children }) => <Heading level={4}>{children}</Heading>,
       normal: ({ children }) => (
-        <p className="mb-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-ink/85">
+        <p className="mb-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-ink-2">
           {children}
         </p>
       ),
       blockquote: ({ children }) => (
-        <blockquote className="my-9 border-l-2 border-accent pl-6 text-[1.1rem] italic leading-relaxed text-stone">
+        <blockquote className="my-9 max-w-[64ch] border-l-2 border-ink pl-6 text-[1.1875rem] font-medium leading-relaxed tracking-[-0.01em] text-ink">
           {children}
         </blockquote>
       ),
@@ -82,21 +82,21 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
     },
     listItem: {
       bullet: ({ children }) => (
-        <li className="pl-2 text-[1.0625rem] leading-[1.7] text-ink/85 marker:text-accent-lo">
+        <li className="pl-2 text-[1.0625rem] leading-[1.7] text-ink-2 marker:text-faint">
           {children}
         </li>
       ),
       number: ({ children }) => (
-        <li className="pl-2 text-[1.0625rem] leading-[1.7] text-ink/85 marker:font-medium marker:text-accent-lo">
+        <li className="pl-2 text-[1.0625rem] leading-[1.7] text-ink-2 marker:font-medium marker:text-faint">
           {children}
         </li>
       ),
     },
     marks: {
-      strong: ({ children }) => <strong className="font-[520] text-ink">{children}</strong>,
+      strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
       em: ({ children }) => <em className="italic">{children}</em>,
       code: ({ children }) => (
-        <code className="bg-paper-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">
+        <code className="rounded-[4px] border border-rule bg-paper-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">
           {children}
         </code>
       ),
@@ -104,7 +104,7 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
         const href: string = value?.href ?? '#'
         const isExternal = /^https?:\/\//.test(href)
         const className =
-          'underline decoration-accent decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-lo'
+          'text-accent underline decoration-accent/35 decoration-1 underline-offset-[3px] transition-colors hover:decoration-accent'
 
         if (isExternal) {
           return (
@@ -125,7 +125,7 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
         const html = highlighted[value._key]
         if (!html) return null
         return (
-          <figure className="group relative my-9 overflow-hidden rule-t rule-b">
+          <figure className="group relative my-9 overflow-hidden rounded-[8px]">
             <figcaption className="flex items-center justify-between bg-[#22272e] px-4 py-2.5">
               <span className="font-mono text-xs text-white/60">
                 {value.filename || languageLabel(value.language)}
@@ -145,7 +145,7 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
         if (!value?.asset) return null
         return (
           <figure className="my-10">
-            <div className="overflow-hidden bg-paper-2">
+            <div className="overflow-hidden rounded-[8px] bg-paper-2">
               <Image
                 src={urlForImage(value).width(1600).url()}
                 alt={value.alt}
@@ -166,7 +166,7 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
       callout: ({ value }: { value: CalloutValue }) => {
         const { Icon, ring, icon } = CALLOUT_TONES[value.tone ?? 'note']
         return (
-          <aside className={`my-9 flex max-w-[68ch] gap-4 border p-5 sm:p-6 ${ring}`}>
+          <aside className={`my-9 flex max-w-[68ch] gap-4 rounded-[8px] border p-5 sm:p-6 ${ring}`}>
             <Icon size={20} strokeWidth={2} className={`mt-0.5 shrink-0 ${icon}`} />
             <div>
               {value.title ? (

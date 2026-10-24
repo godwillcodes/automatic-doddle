@@ -3,45 +3,34 @@ import Image from 'next/image'
 import { photographs } from '@/lib/person'
 
 /**
- * The photographs, as a plate strip under the identity block.
+ * The photographs, in colour and as shot.
  *
- * Graded to match the rest of the palette rather than dropped in warm: a
- * filter, so the source files are untouched and a better set can replace them
- * without re-editing anything. Colour returns on hover, which is the only
- * decorative move on the page and is what makes it read as a strip of prints
- * rather than a row of avatars.
+ * The sources are 640px square, so the strip is sized to keep them sharp: five
+ * across at desktop width is about 230 CSS pixels each, inside what a 2x
+ * screen can draw from 640 real pixels. Below 1024px it becomes a swipeable
+ * row at the same size rather than a grid that would either upscale them or
+ * leave one alone on its own line.
  *
- * Only the first is eager: it is the one in the viewport, and the rest would
- * otherwise compete with the LCP text for bandwidth on a slow connection.
+ * All lazy: the strip sits well below the fold on every viewport.
  */
-
-
 export default function HeroGallery() {
   return (
-    <div className="rule-t py-6">
-      <ul
-        className="scrollbar-hide -mx-6 flex gap-3 overflow-x-auto px-6 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0"
-        aria-label="Photographs"
-      >
-        {photographs.map((photo, index) => (
-          <li key={photo.src} className="w-40 shrink-0 lg:w-auto">
-            <figure className="group">
-              <div className="relative aspect-square overflow-hidden bg-paper-2">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 18vw, 160px"
-                  priority={index === 0}
-                  loading={index === 0 ? undefined : 'lazy'}
-                  className="object-cover grayscale-[1] contrast-[1.06] brightness-[0.98] transition-[filter] duration-500 ease-[var(--ease-editorial)] group-hover:grayscale-0"
-                />
-              </div>
-              <figcaption className="meta mt-2">{photo.caption}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="co-photos scrollbar-hide" aria-label="Photographs">
+      {photographs.map((photo) => (
+        <li key={photo.src}>
+          <figure className="co-photo">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={640}
+              height={640}
+              sizes="(min-width: 1024px) 232px, 240px"
+              loading="lazy"
+            />
+            <figcaption className="meta">{photo.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
   )
 }

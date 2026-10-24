@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import HeroGallery from '@/components/HeroGallery'
-import Reveal from '@/components/Reveal'
 import StructuredData from '@/components/StructuredData'
 import WritingSection from '@/components/WritingSection'
 import { homeGraph } from '@/lib/seo/graph'
@@ -11,10 +10,13 @@ import { getAllPosts } from '@/lib/sanity/queries'
 import { absoluteUrl, site } from '@/lib/site'
 
 /**
- * The homepage as an operations room. The claim the whole site makes — he
- * builds platforms and then runs them — is argued by the form before the
- * copy says it: live status chips, a ticking Nairobi clock in the chrome,
- * an operational fact on every card. Design from artifact 5f61e92a.
+ * The homepage. One argument, made in order: who he is, what he runs, what he
+ * has written, where he has worked, what he built for others, what he looks
+ * like, and the questions people search before they get in touch.
+ *
+ * Everything is set as ruled lists on one grid rather than as cards, so the
+ * page reads like a well-kept record and no count of items can leave one
+ * stranded. Nothing animates on scroll; the content is simply there.
  */
 export const revalidate = 3600
 
@@ -22,28 +24,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/') },
 }
 
-const TICKER = [
-  'TypeScript',
-  'Node.js',
-  'Next.js',
-  'PostgreSQL',
-  'MySQL',
-  'M-Pesa Daraja',
-  'Sanity',
-  'Docker',
-  'CI/CD',
-  'WCAG 2.1',
-  'Broadcast metadata',
-  'Redirect mapping',
-  'Performance budgets',
-  'Trust systems',
-  'Incident response',
-  'Technical SEO',
-]
-
 interface Platform {
   name: string
-  chip: string
   summary: string
   detail: React.ReactNode
   stack: string[]
@@ -55,7 +37,6 @@ interface Platform {
 const PLATFORMS: Platform[] = [
   {
     name: 'SpaceYako',
-    chip: 'Live',
     summary:
       'A property marketplace for Kenya where agents pay to list, seekers never pay, and no money moves between users.',
     detail: (
@@ -75,7 +56,6 @@ const PLATFORMS: Platform[] = [
   },
   {
     name: 'Business Report',
-    chip: 'Live',
     summary: 'An independent Kenyan business publication, rebuilt as a server-rendered newsroom.',
     detail: (
       <>
@@ -94,7 +74,6 @@ const PLATFORMS: Platform[] = [
   },
   {
     name: 'Khendo FM',
-    chip: 'On air',
     summary: 'A radio station broadcasting across Western Kenya and the North Rift.',
     detail: (
       <>
@@ -109,7 +88,6 @@ const PLATFORMS: Platform[] = [
   },
   {
     name: 'COFEK',
-    chip: 'Live',
     summary:
       'The Consumers Federation of Kenya — a rebuild for an audience that arrives on whatever connection it has.',
     detail: (
@@ -207,18 +185,9 @@ const ELSEWHERE: ElsewhereItem[] = [
   },
 ]
 
-function SectionHead({
-  number,
-  title,
-  note,
-}: {
-  number: string
-  title: string
-  note: string
-}) {
+function SectionHead({ title, note }: { title: string; note: string }) {
   return (
     <div className="co-sec-head">
-      <span className="meta meta-accent">{number}</span>
       <h2>{title}</h2>
       <p className="co-sec-note">{note}</p>
     </div>
@@ -238,49 +207,36 @@ export default async function Home() {
       category: p.category.title,
     }))
 
-  const tickerRow = (
-    <>
-      {TICKER.map((t) => (
-        <span key={t}>
-          {t} <i>/</i>
-        </span>
-      ))}
-    </>
-  )
-
   return (
     <>
       <StructuredData graph={homeGraph(faqs)} />
 
       <div className="co-wrap">
-        {/* ---------- hero ---------- */}
-        <section className="pt-[clamp(44px,6vw,76px)] pb-[clamp(30px,4vw,52px)]">
-          <div className="grid items-center gap-[clamp(24px,3vw,44px)] md:grid-cols-2">
-            <div>
-              <div className="meta mb-5 flex flex-wrap items-center gap-3">
-                <span>Senior Software Engineer</span>
-                <span aria-hidden="true" className="h-px w-5 bg-rule-dk" />
-                <span>Piedmont Global</span>
-                <span aria-hidden="true" className="h-px w-5 bg-rule-dk" />
-                <strong className="meta-accent font-medium">Nairobi, Kenya</strong>
-              </div>
+        {/* ---------- who ---------- */}
+        <section className="co-hero" aria-labelledby="name">
+          <div className="co-hero-intro">
+            <p className="co-eyebrow">
+              <span>Senior Software Engineer at Piedmont Global</span>
+              <span className="sep" aria-hidden="true" />
+              <span>Nairobi, Kenya</span>
+            </p>
 
-              <h1 className="co-namemark mb-6">
-                {/* The space is load-bearing: the spans are blocks, so
-                    without it the H1's text content reads "GodwillBarasa" —
-                    the exact string a crawler takes as the person's name. */}
-                <span className="ln">Godwill</span>{' '}
-                <span className="ln">Barasa</span>
-              </h1>
+            <h1 id="name" className="co-name">
+              Godwill Barasa
+            </h1>
 
-              <p className="co-thesis mb-5">
-                I build web platforms in Kenya — and then I <em>run</em> them.
-              </p>
-              <p className="prose-body mb-4">
+            <p className="co-thesis">
+              I build web platforms in Kenya — and then I <em>run</em> them.
+            </p>
+          </div>
+
+          <div className="co-hero-body">
+            <div className="co-hero-copy">
+              <p>
                 Most engineers hand a repository over and leave. I stay on the pager. Everything
                 below is in production right now, on infrastructure I still own the incidents for.
               </p>
-              <p className="prose-body">
+              <p>
                 Senior Engineer on the web platform at{' '}
                 <a className="co-inline" href="#record">
                   Piedmont Global
@@ -295,151 +251,124 @@ export default async function Home() {
                   Lock&nbsp;&amp;&nbsp;Mercer
                 </a>
                 , the Nairobi studio behind SpaceYako. TypeScript and Node across the stack;
-                Postgres and MySQL underneath; M-Pesa, broadcast feeds and low-bandwidth Kenya as
-                the constraints that actually shape the work.
+                Postgres and MySQL underneath;{' '}
+                <span className="whitespace-nowrap">M-Pesa</span>, broadcast feeds and low-bandwidth
+                Kenya as the constraints that actually shape the work.
               </p>
-
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <a className="co-btn primary meta" href="#operating">
-                  See what is running <span className="arw">→</span>
-                </a>
-                <a className="co-btn meta" href={`mailto:${site.author.email}`}>
-                  Email me <span className="arw">→</span>
-                </a>
-              </div>
             </div>
 
-            <Reveal>
-              <div className="co-telemetry">
-                {/*
-                  * This row used to read "All systems nominal" beside a pulsing
-                  * dot. Nothing measured it — it was a hardcoded string. On a
-                  * site whose whole argument is "I build them, then I run
-                  * them", an uptime claim with no monitor behind it is the one
-                  * thing a sceptical reader would check and the worst one to
-                  * be caught on.
-                  *
-                  * Replaced with a fact that is true without instrumentation
-                  * and more useful to someone deciding whether to call. Put the
-                  * status back the day there is a real health check behind it.
-                  */}
-                <div className="co-tel-top meta">
-                  <span>Based</span>
-                  <span>Nairobi · EAT (UTC+3)</span>
-                </div>
-                <div className="co-portrait">
-                  <Image
-                    src={primaryPhotograph.src}
-                    alt={primaryPhotograph.alt}
-                    fill
-                    sizes="(min-width: 1024px) 640px, 100vw"
-                    priority
-                  />
-                </div>
-                <dl className="meta m-0">
-                  <div className="co-tel-row">
-                    <dt>Platforms live</dt>
-                    <dd className="accent">4</dd>
-                  </div>
-                  <div className="co-tel-row">
-                    <dt>Pieces published</dt>
-                    <dd>{posts.length}</dd>
-                  </div>
-                  <div className="co-tel-row">
-                    <dt>Shipping since</dt>
-                    <dd>2018</dd>
-                  </div>
-                  <div className="co-tel-row">
-                    <dt>Primary stack</dt>
-                    <dd>TypeScript · Node</dd>
-                  </div>
-                  <div className="co-tel-row">
-                    <dt>Availability</dt>
-                    <dd>Selective</dd>
-                  </div>
-                </dl>
-              </div>
-            </Reveal>
+            <div className="co-actions">
+              <a className="co-btn primary" href="#operating">
+                See what is running <span className="arw" aria-hidden="true">→</span>
+              </a>
+              <a className="co-btn" href={`mailto:${site.author.email}`}>
+                Email me
+              </a>
+              <span className="meta">Availability: selective</span>
+            </div>
           </div>
+
+          {/* 640px source, shown at 340px or less so it stays sharp on a 2x screen. */}
+          <figure className="co-portrait">
+            <Image
+              src={primaryPhotograph.src}
+              alt={primaryPhotograph.alt}
+              width={640}
+              height={640}
+              sizes="(min-width: 1024px) 340px, (min-width: 640px) 260px, 100vw"
+              priority
+            />
+          </figure>
         </section>
-      </div>
 
-      {/* ---------- ticker ---------- */}
-      <div className="co-ticker" aria-hidden="true">
-        <div className="co-ticker-track meta">
-          {tickerRow}
-          {tickerRow}
-        </div>
-      </div>
+        {/*
+          * Four facts, each true without instrumentation. An earlier version
+          * carried "All systems nominal" beside a pulsing dot with nothing
+          * measuring it; put a status back only the day a real health check
+          * stands behind it.
+          */}
+        <dl className="co-facts">
+          <div className="co-fact">
+            <dt className="meta">Based in</dt>
+            <dd>
+              Nairobi <small>EAT · UTC+3</small>
+            </dd>
+          </div>
+          <div className="co-fact">
+            <dt className="meta">Platforms in production</dt>
+            <dd>4</dd>
+          </div>
+          <div className="co-fact">
+            <dt className="meta">Pieces published here</dt>
+            <dd>{posts.length}</dd>
+          </div>
+          <div className="co-fact">
+            <dt className="meta">Shipping since</dt>
+            <dd>2018</dd>
+          </div>
+        </dl>
 
-      <div className="co-wrap">
-        {/* ---------- 01 operating ---------- */}
-        <section className="co-section" id="operating">
-          <SectionHead
-            number="01"
-            title="Operating"
-            note="Four platforms in production. Live domains, not case-study screenshots."
-          />
-          <div className="grid gap-[clamp(14px,1.6vw,20px)] md:grid-cols-2">
-            {PLATFORMS.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.06} as="article">
-                <div className="co-card h-full gap-4">
-                  <div className="flex items-start justify-between gap-3.5">
-                    <h3>{p.name}</h3>
-                    <span className="co-chip live meta">
-                      <span className="co-dot" aria-hidden="true" /> {p.chip}
-                    </span>
-                  </div>
-                  <p className="m-0 text-[16px] text-stone">{p.summary}</p>
+        {/* ---------- in production ---------- */}
+        <section className="co-section" id="operating" aria-labelledby="operating-h">
+          <div className="co-sec-head">
+            <h2 id="operating-h">In production</h2>
+            <p className="co-sec-note">
+              Four platforms on their own live domains — not case-study screenshots.
+            </p>
+          </div>
+          <ol className="co-platforms">
+            {PLATFORMS.map((p) => (
+              <li key={p.name} className="co-platform">
+                <div className="co-platform-id">
+                  <h3>{p.name}</h3>
+                  <p className="co-status">
+                    <span className="co-dot" aria-hidden="true" />
+                    Live
+                  </p>
+                </div>
+                <div className="co-platform-body">
+                  <p className="co-platform-summary">{p.summary}</p>
                   <p className="co-detail">{p.detail}</p>
-                  <div className="co-stack meta">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <div className="mt-auto flex flex-wrap items-center gap-4 pt-4">
-                    <a className="co-lnk meta" href={p.url} rel="noopener" target="_blank">
-                      {p.urlLabel} <span className="arw">↗</span>
-                    </a>
-                    {p.caseStudy ? (
-                      <a
-                        className="co-lnk muted meta"
-                        href={p.caseStudy.href}
-                        rel="noopener"
-                        target="_blank"
-                      >
-                        {p.caseStudy.label} <span className="arw">↗</span>
-                      </a>
-                    ) : null}
-                  </div>
+                  <p className="co-stack">{p.stack.join(' · ')}</p>
                 </div>
-              </Reveal>
+                <div className="co-platform-links">
+                  <a className="co-lnk" href={p.url} rel="noopener" target="_blank">
+                    {p.urlLabel} <span className="arw up" aria-hidden="true">↗</span>
+                  </a>
+                  {p.caseStudy ? (
+                    <a
+                      className="co-lnk muted"
+                      href={p.caseStudy.href}
+                      rel="noopener"
+                      target="_blank"
+                    >
+                      {p.caseStudy.label} <span className="arw up" aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        {/* ---------- 02 writing ---------- */}
+        {/* ---------- writing ---------- */}
         <section className="co-section" id="writing">
+          {/* Says "six of nineteen" out loud: the count below is everything
+              published, so the section admits it is a selection. */}
           <SectionHead
-            number="02"
             title="Writing"
-            /* Says "six of nineteen" out loud. The filter buttons count the
-               cards they show, while the stat above and the link below count
-               everything published — all correct, and read together as a
-               contradiction until the section admits it is a selection. */
-            note={`A selection — six of ${posts.length} here. Solid cards are mine. Dashed cards are studio notes that live on Lock & Mercer.`}
+            note={`Six of ${posts.length} pieces published here, with the shorter studio notes alongside.`}
           />
           <WritingSection posts={featured} total={posts.length} />
         </section>
 
-        {/* ---------- 03 record ---------- */}
+        {/* ---------- record ---------- */}
         <section className="co-section" id="record">
           <SectionHead
-            number="03"
             title="Record"
             note="Eight years of production work, agency through platform engineering."
           />
-          <div className="rule-t">
+          <div className="co-ledger">
             {record.map((row) => (
               <div key={`${row.org}-${row.years}`} className={`co-row${row.current ? ' now' : ''}`}>
                 <span className="yr meta">{row.years}</span>
@@ -451,62 +380,56 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ---------- 04 built elsewhere ---------- */}
+        {/* ---------- built elsewhere ---------- */}
         <section className="co-section" id="elsewhere">
           <SectionHead
-            number="04"
             title="Built elsewhere"
             note="Client sites, agency years and open source. Not operated from here — the pager for these belongs to someone else."
           />
-          <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="co-elsewhere">
             {ELSEWHERE.map((item) => (
-              <article key={item.name} className="co-mini">
-                <span className="meta meta-faint">{item.tag}</span>
-                <h3>{item.name}</h3>
+              <li key={item.name} className="co-else">
+                <div className="co-else-head">
+                  <h3>{item.name}</h3>
+                  <span className="meta meta-faint">{item.tag}</span>
+                </div>
                 <p>{item.line}</p>
-                <div className="co-post-foot meta">
+                <div className="co-else-links">
                   {item.links.map((l) => (
                     <a key={l.href} className="co-lnk" href={l.href} rel="noopener" target="_blank">
-                      {l.label} <span className="arw">↗</span>
+                      {l.label} <span className="arw up" aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        {/* ---------- 05 photographs ---------- */}
+        {/* ---------- photographs ---------- */}
         <section className="co-section" id="photographs">
-          <SectionHead
-            number="05"
-            title="Photographs"
-            note="The person behind the pager. Colour returns on hover."
-          />
+          <SectionHead title="Photographs" note="The person behind the pager." />
           <HeroGallery />
         </section>
 
-        {/* ---------- 06 questions ---------- */}
-        <section className="co-section" id="questions">
+        {/* ---------- questions ---------- */}
+        <section className="co-section co-faq" id="questions">
           <SectionHead
-            number="06"
             title="Questions"
             note="Short answers to the things people actually search."
           />
-          <div className="max-w-[70ch]">
+          <div className="co-faq-list">
             {faqs.map((faq) => (
-              <details key={faq.question} className="rule-t py-4">
-                <summary className="flex items-baseline justify-between gap-4">
-                  <span className="font-sans text-[17px] font-medium text-ink">
-                    {faq.question}
-                  </span>
-                  <span className="disc-mark meta meta-accent" aria-hidden="true">
+              <details key={faq.question}>
+                <summary>
+                  <span>{faq.question}</span>
+                  <span className="disc-mark" aria-hidden="true">
                     +
                   </span>
                 </summary>
                 <div className="disclosure-body">
                   <div>
-                    <p className="prose-body pt-3">{faq.answer}</p>
+                    <p className="prose-body">{faq.answer}</p>
                   </div>
                 </div>
               </details>

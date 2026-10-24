@@ -39,8 +39,6 @@ export const metadata: Metadata = {
  * article — it is a maintained table whose value is being correct and linkable.
  */
 export default function ResultCodesPage() {
-  const path = '/mpesa/result-codes'
-
   const graph = codeReferenceGraph(title, description, staticPageDates.modified, ALL_CODES)
 
   return (

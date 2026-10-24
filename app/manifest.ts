@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Godwill Barasa is a software engineer in Nairobi. He founded Lock & Mercer, a venture studio, and builds and operates web platforms in Kenya.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f4f2ed',
-    theme_color: '#101012',
+    background_color: '#f6f7f9',
+    theme_color: '#f6f7f9',
     icons: [
       { src: '/favicon.ico', sizes: 'any', type: 'image/x-icon' },
       { src: '/icon.png', sizes: '512x512', type: 'image/png' },

@@ -1,13 +1,14 @@
-'use client'
-
-import { useState } from 'react'
 import Link from 'next/link'
 
 /**
- * The writing grid, with provenance as the design. Solid cards with a copper
- * rule are pieces published here; dashed, recessed cards are studio notes
- * that live on Lock & Mercer. A reader should never wonder which publication
- * they are about to open — the card shape answers before the badge does.
+ * The writing block: six pieces from this site, and the studio notes beside
+ * them as a separate, labelled list.
+ *
+ * Provenance is carried by position and a heading rather than by card
+ * styling: the left column is this site, the right column is Lock & Mercer,
+ * and every right-hand link says so with an outbound arrow. Two lists of
+ * text with ruled rows — no boxes, so an odd count can never leave one
+ * stranded on its own line.
  */
 
 export interface OwnPost {
@@ -71,81 +72,63 @@ const LM_NOTES: LmNote[] = [
   },
 ]
 
-type Filter = 'all' | 'own' | 'lm'
-
 export default function WritingSection({ posts, total }: { posts: OwnPost[]; total: number }) {
-  const [filter, setFilter] = useState<Filter>('all')
-
-  const showOwn = filter !== 'lm'
-  const showLm = filter !== 'own'
-  const counts = { all: posts.length + LM_NOTES.length, own: posts.length, lm: LM_NOTES.length }
-
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter writing by publication">
-        {(
-          [
-            ['all', 'All'],
-            ['own', 'On this site'],
-            ['lm', 'Lock & Mercer'],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            className="co-fbtn"
-            aria-pressed={filter === key}
-            onClick={() => setFilter(key)}
+    <div className="co-writing">
+      <div>
+        <ol className="co-posts">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link className="co-post" href={`/blog/${post.slug}`}>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+                <span className="co-post-foot meta">
+                  <span>{post.category}</span>
+                  <span>{post.readingTime} min read</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <p className="co-writing-more">
+          <Link className="co-btn" href="/blog">
+            Read all {total} pieces <span className="arw" aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </div>
+
+      <aside className="co-notes" aria-labelledby="studio-notes">
+        <div className="co-notes-head">
+          <h3 id="studio-notes">Studio notes</h3>
+          <p className="meta">Shorter pieces, published at Lock &amp; Mercer.</p>
+        </div>
+        <ol>
+          {LM_NOTES.map((note) => (
+            <li key={note.slug}>
+              <a
+                className="co-note"
+                href={`https://www.lockandmercer.com/notes/${note.slug}`}
+                rel="noopener"
+                target="_blank"
+              >
+                <span className="co-note-title">{note.title}</span>
+                <span className="arw up" aria-hidden="true">↗</span>
+                <span className="co-note-line">{note.line}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p className="co-notes-foot">
+          <a
+            className="co-lnk"
+            href="https://www.lockandmercer.com/notes"
+            rel="noopener"
+            target="_blank"
           >
-            {label} <span className="opacity-60">{counts[key]}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {showOwn &&
-          posts.map((post) => (
-            <Link key={post.slug} className="co-post" data-src="own" href={`/blog/${post.slug}`}>
-              <div className="flex items-center gap-2">
-                <span className="co-badge">godwillbarasa.com</span>
-                <span className="meta meta-faint ml-auto">{post.readingTime} min</span>
-              </div>
-              <h3>{post.title}</h3>
-              <p>{post.excerpt}</p>
-              <div className="co-post-foot meta">
-                {post.category} <span className="arw">→</span>
-              </div>
-            </Link>
-          ))}
-
-        {showLm &&
-          LM_NOTES.map((note) => (
-            <a
-              key={note.slug}
-              className="co-post"
-              data-src="lm"
-              href={`https://www.lockandmercer.com/notes/${note.slug}`}
-              rel="noopener"
-              target="_blank"
-            >
-              <div className="flex items-center gap-2">
-                <span className="co-badge">Lock &amp; Mercer ↗</span>
-                <span className="meta meta-faint ml-auto">Note {note.n}</span>
-              </div>
-              <h3>{note.title}</h3>
-              <p>{note.line}</p>
-              <div className="co-post-foot meta">
-                Studio note <span className="arw">↗</span>
-              </div>
-            </a>
-          ))}
-      </div>
-
-      <div className="mt-6">
-        <Link className="co-btn meta" href="/blog">
-          Read all {total} pieces <span className="arw">→</span>
-        </Link>
-      </div>
-    </>
+            All studio notes <span className="arw up" aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </aside>
+    </div>
   )
 }

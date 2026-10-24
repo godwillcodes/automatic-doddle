@@ -60,27 +60,30 @@ export default function ReadArticle({ title, text }: ReadArticleProps) {
   }
 
   return (
-    <div className="rule-t rule-b mb-10 flex flex-wrap items-baseline justify-between gap-3 py-4">
+    <div className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-full border border-rule bg-paper-2 py-1.5 pl-5 pr-1.5">
       <p className="meta">
-        Listen — {state === 'playing' ? 'playing' : state === 'paused' ? 'paused' : 'text-to-speech'}
+        Listen{' '}
+        <span className="text-faint">
+          · {state === 'playing' ? 'playing' : state === 'paused' ? 'paused' : 'read aloud by your browser'}
+        </span>
       </p>
-      <div className="flex gap-5">
+      <div className="flex gap-1.5">
         {state === 'idle' ? (
-          <button type="button" onClick={play} className="meta meta-ink hover:text-accent-lo">
-            Play ▸
+          <button type="button" onClick={play} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
+            Play
           </button>
         ) : (
           <>
             {state === 'playing' ? (
-              <button type="button" onClick={pause} className="meta meta-ink hover:text-accent-lo">
+              <button type="button" onClick={pause} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
                 Pause
               </button>
             ) : (
-              <button type="button" onClick={resume} className="meta meta-ink hover:text-accent-lo">
-                Resume ▸
+              <button type="button" onClick={resume} className="min-h-9 rounded-full border border-rule-dk bg-paper-2 px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
+                Resume
               </button>
             )}
-            <button type="button" onClick={stop} className="meta hover:text-accent-lo">
+            <button type="button" onClick={stop} className="min-h-9 rounded-full px-3 text-sm font-medium text-stone transition-colors hover:text-ink">
               Stop
             </button>
           </>

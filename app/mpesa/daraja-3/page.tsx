@@ -38,8 +38,6 @@ export const metadata: Metadata = {
  * post-3.0 go-live, because I have not published one — see the open question.
  */
 export default function DarajaThreePage() {
-  const path = '/mpesa/daraja-3'
-
   const graph = darajaThreeGraph(title, description, staticPageDates.modified)
 
   return (
