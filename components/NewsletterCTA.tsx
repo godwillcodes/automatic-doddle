@@ -73,12 +73,17 @@ export default function NewsletterCTA() {
         </form>
       )}
 
+      {/* The footnote matches what /api/contact actually does: the address is
+          written to this site's own Sanity dataset and nothing sends to it
+          automatically. */}
       {status === 'error' ? (
         <p className="meta mt-3 text-alert" role="alert">
           That didn&apos;t go through — check the address and try again.
         </p>
       ) : (
-        <p className="meta mt-3">No spam. Unsubscribe anytime.</p>
+        <p className="meta mt-3">
+          Your address is kept on my own list. Email me and I&rsquo;ll remove it.
+        </p>
       )}
     </aside>
   )

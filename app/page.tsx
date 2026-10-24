@@ -264,7 +264,7 @@ export default async function Home() {
               <a className="co-btn" href={`mailto:${site.author.email}`}>
                 Email me
               </a>
-              <span className="meta">Availability: selective</span>
+              <span className="meta">Availability: extremely selective</span>
             </div>
           </div>
 
