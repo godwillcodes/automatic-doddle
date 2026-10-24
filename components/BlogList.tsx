@@ -40,8 +40,8 @@ export default function BlogList({ posts }: { posts: PostSummary[] }) {
           Writing
         </h1>
         <p className="prose-body text-[1.0625rem]">
-          Production notes from real systems — M-Pesa and the Daraja API, Core Web
-          Vitals, and the architecture decisions that hold up under traffic.
+          Notes from building and running the platforms on this site. Most are about
+          M-Pesa and the Daraja API; the rest cover web performance and architecture.
         </p>
       </div>
 

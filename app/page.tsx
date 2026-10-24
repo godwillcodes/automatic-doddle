@@ -41,9 +41,8 @@ const PLATFORMS: Platform[] = [
       'A property marketplace for Kenya where agents pay to list, seekers never pay, and no money moves between users.',
     detail: (
       <>
-        Verification is keyed to the <b>expiry date on an agent&apos;s practising certificate</b> —
-        the badge removes itself when the certificate lapses, so nobody has to remember to revoke
-        it.
+        Agent verification is read from the <b>expiry date on the practising certificate</b>, so
+        the badge comes off on the day the certificate lapses.
       </>
     ),
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'M-Pesa Daraja'],
@@ -59,9 +58,8 @@ const PLATFORMS: Platform[] = [
     summary: 'An independent Kenyan business publication, rebuilt as a server-rendered newsroom.',
     detail: (
       <>
-        The deliverable on that migration was not the design — it was the{' '}
-        <b>verified redirect map</b>. Every legacy URL resolves, so a decade of archive kept its
-        search history.
+        The migration was signed off on the <b>verified redirect map</b>: every legacy URL resolves
+        or redirects on the live site, so a decade of archive kept its search history.
       </>
     ),
     stack: ['Next.js', 'Sanity', 'ISR', 'Redirect mapping'],
@@ -77,8 +75,7 @@ const PLATFORMS: Platform[] = [
     summary: 'A radio station broadcasting across Western Kenya and the North Rift.',
     detail: (
       <>
-        The site reads <b>on-air state and now-playing from the broadcast itself</b>, so the page
-        and the transmitter never disagree about what is happening.
+        Now-playing and on-air state come <b>straight from the broadcast stream</b>.
       </>
     ),
     stack: ['Next.js', 'Sanity', 'Stream metadata', 'Edge cache'],
@@ -89,11 +86,11 @@ const PLATFORMS: Platform[] = [
   {
     name: 'COFEK',
     summary:
-      'The Consumers Federation of Kenya — a rebuild for an audience that arrives on whatever connection it has.',
+      'The Consumers Federation of Kenya, rebuilt for readers on whatever connection they have.',
     detail: (
       <>
-        Performance budget set against <b>the connection people actually have</b>, not the one the
-        office wifi shows. Weight measured on 3G, not on a Lighthouse run.
+        The <b>performance budget is set and measured on a 3G connection</b>, which is closer to how
+        COFEK&apos;s readers browse than office wifi or a desktop Lighthouse score.
       </>
     ),
     stack: ['Next.js', 'Sanity', 'Performance budgets', 'WCAG 2.1'],
@@ -121,7 +118,7 @@ const ELSEWHERE: ElsewhereItem[] = [
     name: 'Safaricom',
     tag: 'Client',
     line:
-      'Kenya\u2019s largest telco and the home of M-Pesa \u2014 web engineering on the public estate during the agency years.',
+      'Kenya\u2019s largest telco and the home of M-Pesa. I worked on its public website during my agency years.',
     links: [{ href: 'https://www.safaricom.co.ke/', label: 'safaricom.co.ke' }],
   },
   {
@@ -134,7 +131,7 @@ const ELSEWHERE: ElsewhereItem[] = [
     name: 'PixelPress',
     tag: 'Open source · TypeScript',
     line:
-      'Image compression that binary-searches quality until the file is as small as the eye allows. Next.js and Sharp.',
+      'Image compression that binary-searches the quality setting for the smallest file that still looks right. Built with Next.js and Sharp.',
     links: [
       { href: 'https://exact80.vercel.app', label: 'Live app' },
       { href: 'https://github.com/godwillcodes/PixelPress', label: 'Source' },
@@ -144,13 +141,13 @@ const ELSEWHERE: ElsewhereItem[] = [
     name: 'WP Site Performance Tracker',
     tag: 'Open source · PHP',
     line:
-      'Performance governance for WordPress: scheduled Lighthouse audits in the lab, web-vitals from real visitors, one report.',
+      'Runs scheduled Lighthouse audits on a WordPress site, collects Core Web Vitals from real visitors, and reports the two side by side.',
     links: [{ href: 'https://github.com/godwillcodes/WPSitePerformanceTracker', label: 'Source' }],
   },
   {
     name: 'Co-operative Bank of Kenya',
     tag: 'Client',
-    line: 'The public banking site of one of Kenya\u2019s largest banks — engineering from the agency years.',
+    line: 'The public website of one of Kenya\u2019s largest banks, from the same agency years.',
     links: [{ href: 'https://www.co-opbank.co.ke/', label: 'co-opbank.co.ke' }],
   },
   {
@@ -162,19 +159,19 @@ const ELSEWHERE: ElsewhereItem[] = [
   {
     name: 'Axis AI',
     tag: 'Product',
-    line: 'A unified AI workspace: engagement, social content, learning and productivity under one roof.',
+    line: 'An AI workspace covering engagement, social content, learning and productivity.',
     links: [{ href: 'https://myaxis.ai/', label: 'myaxis.ai' }],
   },
   {
     name: 'Belva Digital',
     tag: 'Agency',
-    line: 'Three years here as a fullstack engineer — the marketing-technology agency\u2019s own site included.',
+    line: 'The marketing-technology agency I worked at from 2021 to 2024, including on its own site.',
     links: [{ href: 'https://belvadigital.com/', label: 'belvadigital.com' }],
   },
   {
     name: 'GrowthLab',
     tag: 'Agency',
-    line: 'A digital transformation agency\u2019s web presence.',
+    line: 'The website of a digital transformation agency.',
     links: [{ href: 'https://growthlab.digital/', label: 'growthlab.digital' }],
   },
   {
@@ -233,15 +230,14 @@ export default async function Home() {
           <div className="co-hero-body">
             <div className="co-hero-copy">
               <p>
-                Most engineers hand a repository over and leave. I stay on the pager. Everything
-                below is in production right now, on infrastructure I still own the incidents for.
+                The four platforms below are all live, and I still run them, incidents included.
               </p>
               <p>
-                Senior Engineer on the web platform at{' '}
+                I&rsquo;m Senior Engineer, Web Platform at{' '}
                 <a className="co-inline" href="#record">
                   Piedmont Global
                 </a>
-                , and founder of{' '}
+                , and I founded{' '}
                 <a
                   className="co-inline"
                   href="https://www.lockandmercer.com"
@@ -250,10 +246,10 @@ export default async function Home() {
                 >
                   Lock&nbsp;&amp;&nbsp;Mercer
                 </a>
-                , the Nairobi studio behind SpaceYako. TypeScript and Node across the stack;
-                Postgres and MySQL underneath;{' '}
-                <span className="whitespace-nowrap">M-Pesa</span>, broadcast feeds and low-bandwidth
-                Kenya as the constraints that actually shape the work.
+                , the Nairobi studio that owns SpaceYako. I work in TypeScript and Node, on
+                Postgres and MySQL. Most of the hard problems come from{' '}
+                <span className="whitespace-nowrap">M-Pesa</span>, radio broadcast feeds and readers
+                on low-bandwidth connections.
               </p>
             </div>
 
@@ -313,7 +309,7 @@ export default async function Home() {
           <div className="co-sec-head">
             <h2 id="operating-h">In production</h2>
             <p className="co-sec-note">
-              Four platforms on their own live domains — not case-study screenshots.
+              Each one links to the live site and to its case study.
             </p>
           </div>
           <ol className="co-platforms">
@@ -384,7 +380,7 @@ export default async function Home() {
         <section className="co-section" id="elsewhere">
           <SectionHead
             title="Built elsewhere"
-            note="Client sites, agency years and open source. Not operated from here — the pager for these belongs to someone else."
+            note="Client sites from agency work, a product, and open source. I worked on these; I don’t run them."
           />
           <ul className="co-elsewhere">
             {ELSEWHERE.map((item) => (
@@ -408,7 +404,10 @@ export default async function Home() {
 
         {/* ---------- photographs ---------- */}
         <section className="co-section" id="photographs">
-          <SectionHead title="Photographs" note="The person behind the pager." />
+          <SectionHead
+            title="Photographs"
+            note="Five photographs. The first is the portrait used across this site."
+          />
           <HeroGallery />
         </section>
 
@@ -416,7 +415,7 @@ export default async function Home() {
         <section className="co-section co-faq" id="questions">
           <SectionHead
             title="Questions"
-            note="Short answers to the things people actually search."
+            note="The questions that most often bring people here from search."
           />
           <div className="co-faq-list">
             {faqs.map((faq) => (

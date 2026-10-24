@@ -158,7 +158,7 @@ export default function AboutPage() {
               {platforms[2].name}, a radio station across Western Kenya and the North
               Rift, came off WordPress onto a site that reads on-air state from the
               broadcast itself. {platforms[3].name}, the Consumers Federation of Kenya,
-              was rebuilt for the connection its readers actually have.
+              was rebuilt to load well on the connections its readers have.
             </p>
             <p>
               Running a platform after launch changes what gets built before it. On

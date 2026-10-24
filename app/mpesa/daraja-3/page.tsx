@@ -52,8 +52,7 @@ export default function DarajaThreePage() {
         <p className="co-pillar-lede">
           The short version: your existing integration still works. The endpoints did
           not move, the OAuth flow did not change, and the callback payload has the
-          same shape. The new surface is genuinely new, and sits beside the old one
-          rather than replacing it.
+          same shape. The new APIs are additions that sit beside the old ones.
         </p>
       </header>
 
@@ -74,7 +73,8 @@ export default function DarajaThreePage() {
         <div className="co-stage-head">
           <h2>What did not change</h2>
           <p className="co-detail m-0">
-            The useful half, and the half the launch coverage buried.
+            The part most integrators need first, and the part launch coverage mostly
+            skipped.
           </p>
         </div>
         <dl className="co-code-body">
@@ -105,9 +105,9 @@ export default function DarajaThreePage() {
 
       <section className="co-stage">
         <div className="co-stage-head">
-          <h2>What is actually new</h2>
+          <h2>What is new</h2>
           <p className="co-detail m-0">
-            Added surface, not a migration. None of it is required to keep collecting
+            New APIs alongside the old ones. You need none of them to keep collecting
             payments.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function DarajaThreePage() {
           <dt className="meta">Ratiba</dt>
           <dd>
             Recurring and scheduled payments on daily, weekly, monthly and yearly
-            cycles. This is the genuinely significant one — Daraja 2.0 had no
+            cycles. This is the significant one: Daraja 2.0 had no
             recurring-payment API at all, so every subscription product in Kenya built
             its own scheduler on top of one-off STK pushes.
           </dd>
@@ -157,8 +157,7 @@ export default function DarajaThreePage() {
           approval flow, and no production-approval workflow described at all.
         </p>
         <p>
-          So the honest position is that this is a reported change rather than a
-          documented one. My own account of the old process —{' '}
+          So for now it is a reported change, not a documented one. My own account of the old process —{' '}
           <Link href="/blog/mpesa-daraja-production-go-live">
             nineteen days, none of them engineering
           </Link>{' '}
@@ -208,8 +207,8 @@ export default function DarajaThreePage() {
           integrations. The new-API list and the capacity figure come from launch
           reporting and are labelled as such. The onboarding section records what
           Safaricom’s portal does and does not say, read on{' '}
-          {staticPageDates.modified}. Where I have not done something myself, this
-          page says so rather than implying experience it does not have.
+          {staticPageDates.modified}. Where I have not done something myself, the page
+          says so.
         </p>
       </section>
     </div>

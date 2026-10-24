@@ -86,7 +86,7 @@ export const RESULT_CODES: DarajaCode[] = [
     meaning: 'System busy',
     cause: 'M-Pesa is under load and shed your request.',
     action:
-      'Back off and retry. This one clusters: if you see it at all, you will see a lot of it at once. Exponential backoff with jitter, not a fixed retry.',
+      'It comes in bursts: if you see one, expect more at the same time. Retry with exponential backoff and jitter rather than at a fixed interval.',
     retryable: true,
     attested: 'Community sources.',
   },
@@ -127,7 +127,7 @@ export const RESULT_CODES: DarajaCode[] = [
     meaning: 'Request cancelled by user',
     cause: 'The customer saw the prompt and pressed cancel.',
     action:
-      'The most common non-success code in production, and it is not an error. Never show it as a failure — show a retry. Treating 1032 as an error is why so many Kenyan checkouts read as broken when the customer simply changed their mind.',
+      'The most common non-success code I see in production. The customer pressed cancel, so show a retry button, not an error. A checkout that reports 1032 as a failure looks broken to someone who only changed their mind.',
     retryable: true,
     attested: 'Universal across community sources.',
   },

@@ -38,14 +38,13 @@ export const PILLAR_STAGES: Stage[] = [
     id: 'go-live',
     title: 'Go live',
     standfirst:
-      'The part that is not engineering. Budget for it separately, because none of it is under your control.',
+      'Paperwork and approvals with Safaricom. The go-live I wrote up took nineteen days, none of them engineering.',
     slugs: ['mpesa-daraja-production-go-live'],
   },
   {
     id: 'operate',
     title: 'Operate',
-    standfirst:
-      'What breaks once real money is moving and nobody is watching the terminal.',
+    standfirst: 'Payouts, refunds and load: what breaks once real money is moving.',
     slugs: ['mpesa-b2c-payouts', 'mpesa-refunds-and-reversals', 'scaling-fintech-mpesa'],
   },
   {

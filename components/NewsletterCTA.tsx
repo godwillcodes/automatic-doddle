@@ -37,7 +37,7 @@ export default function NewsletterCTA() {
 
       {status === 'success' ? (
         <p className="prose-body mt-4" role="status">
-          Subscribed. New pieces will find you.
+          You&rsquo;re subscribed.
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="mt-4 flex max-w-md flex-wrap items-center gap-3">

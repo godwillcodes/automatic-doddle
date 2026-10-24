@@ -7,13 +7,13 @@ import { absoluteUrl, site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contact Godwill Barasa, software engineer in Nairobi and founder of Lock & Mercer. One address, and it reaches him rather than a studio inbox.',
+  description: 'Contact Godwill Barasa, software engineer in Nairobi and founder of Lock & Mercer. Email goes to his own inbox, separate from the studio.',
   alternates: { canonical: absoluteUrl('/contact') },
   openGraph: {
     url: absoluteUrl('/contact'),
     siteName: site.name,
     title: 'Contact | Godwill Barasa',
-    description: 'One address, and it reaches him rather than a studio inbox.',
+    description: 'Email goes to his own inbox, separate from the studio.',
     type: 'website',
     // Explicit: a page-level `openGraph` replaces the parent object rather
     // than merging, so omitting images drops the layout's og:image entirely.
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [absoluteUrl('/opengraph-image')],
     title: 'Contact | Godwill Barasa',
-    description: 'One address, and it reaches him rather than a studio inbox.',
+    description: 'Email goes to his own inbox, separate from the studio.',
   },
 }
 

@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="co-wrap">
         <div className="co-foot-top">
           <div>
-            <p className="co-foot-lead">One address. It reaches me, not a studio inbox.</p>
+            <p className="co-foot-lead">Email goes straight to me.</p>
             <a className="co-foot-mail" href={`mailto:${site.author.email}`}>
               {site.author.email}{' '}
               <span className="arw" aria-hidden="true">
@@ -149,7 +149,7 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} {site.author.name} · Nairobi, Kenya
           </span>
-          <span>Built and operated by the person whose name is on it</span>
+          <span>Built with Next.js and Sanity, hosted on Vercel</span>
         </div>
       </div>
     </footer>

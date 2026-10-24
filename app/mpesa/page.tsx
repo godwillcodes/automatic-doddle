@@ -67,17 +67,17 @@ export default async function MpesaPillar() {
       <StructuredData graph={graph} />
 
       <header className="co-pillar-head">
-        <p className="meta">Pillar · Mobile Money</p>
+        <p className="meta">Field notes · M-Pesa</p>
         <h1>M-Pesa in production</h1>
         <p className="co-pillar-lede">
-          Not a getting-started guide. This is what happens after the first payment
-          works: the callback that never arrives, the customer charged twice, the
-          ledger that disagrees with Safaricom on a Monday morning.
+          This starts after the first payment works: the callback that never arrives,
+          the customer charged twice, the ledger that disagrees with Safaricom on a
+          Monday morning.
         </p>
         <p className="co-pillar-sub">
           {total} field notes from four platforms I built and still run, plus a{' '}
           <Link href="/mpesa/result-codes">searchable result-code reference</Link> and{' '}
-          <Link href="/mpesa/daraja-3">what Daraja 3.0 actually changed</Link>.
+          <Link href="/mpesa/daraja-3">what Daraja 3.0 changed</Link>.
         </p>
       </header>
 
@@ -114,8 +114,8 @@ export default async function MpesaPillar() {
             <Link href="/mpesa/result-codes">
               <span className="co-stage-title">Daraja result codes and API errors</span>
               <span className="co-detail">
-                All {ALL_CODES.length} codes I have actually hit, each with what causes
-                it, whether a retry helps, and where the meaning is attested.
+                All {ALL_CODES.length} codes I have hit, each with its cause, whether a
+                retry helps, and where the meaning is attested.
               </span>
               <span className="meta">Searchable · maintained</span>
             </Link>
@@ -124,7 +124,8 @@ export default async function MpesaPillar() {
             <Link href="/mpesa/daraja-3">
               <span className="co-stage-title">What Daraja 3.0 changed, and what it did not</span>
               <span className="co-detail">
-                Checked against Safaricom’s own portal rather than the launch coverage.
+                Checked against Safaricom’s developer portal, with launch reporting
+                labelled as reporting.
               </span>
               <span className="meta">Verified October 2026</span>
             </Link>

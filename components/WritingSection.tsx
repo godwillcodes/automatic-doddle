@@ -32,19 +32,19 @@ const LM_NOTES: LmNote[] = [
     slug: 'redirect-map-is-the-deliverable',
     n: '01',
     title: 'The redirect map is the deliverable',
-    line: 'Why a migration is finished when the old URLs resolve, not when the design ships.',
+    line: 'Signing off a migration only when every old URL resolves or redirects on the live site.',
   },
   {
     slug: 'mpesa-phone-numbers-are-personal-data',
     n: '02',
     title: 'M-Pesa phone numbers are personal data',
-    line: 'The number that pays is also an identifier. Treat it like one.',
+    line: 'The phone number on a payment identifies a person, and needs handling to match.',
   },
   {
     slug: 'a-badge-is-worth-what-removes-it',
     n: '03',
     title: 'A badge is only worth what removes it',
-    line: 'Verification that cannot be revoked is decoration.',
+    line: 'Why a verification badge needs a way to come off by itself.',
   },
   {
     slug: 'the-cutover-runbook',
@@ -68,7 +68,7 @@ const LM_NOTES: LmNote[] = [
     slug: 'building-for-the-connection-people-actually-have',
     n: '07',
     title: 'Building for the connection people actually have',
-    line: 'Designing to the median Kenyan connection instead of the office one.',
+    line: 'Designing for the median Kenyan mobile connection.',
   },
 ]
 

@@ -48,11 +48,11 @@ export default function Contact() {
         id="contact-heading"
         className="display max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] tracking-[-0.04em]"
       >
-        One address. It reaches me.
+        Email me directly
       </h1>
       <p className="prose-body mt-6">
-        This inbox is mine, separate from the studio. For engagements with Lock &amp;
-        Mercer, start from the studio site instead.
+        This inbox is mine, separate from the studio&rsquo;s. For work with Lock &amp; Mercer,
+        start at the studio site instead.
       </p>
 
       <a

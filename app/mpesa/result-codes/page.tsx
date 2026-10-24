@@ -87,9 +87,8 @@ export default function ResultCodesPage() {
         <h2 className="meta">How this list is maintained</h2>
         <p className="m-0">
           Every row says where its meaning is attested. Where community sources
-          disagree — <code>2001</code> is the live example — the row says so rather than
-          picking a winner, because a reference that quietly guesses is worse than no
-          reference. Last reviewed {staticPageDates.modified}.
+          disagree, as they do on <code>2001</code>, the row gives both readings. Last
+          reviewed {staticPageDates.modified}.
         </p>
       </section>
     </div>
