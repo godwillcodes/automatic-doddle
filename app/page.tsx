@@ -7,7 +7,7 @@ import WritingSection from '@/components/WritingSection'
 import { homeGraph } from '@/lib/seo/graph'
 import { faqs, primaryPhotograph, record } from '@/lib/person'
 import { getAllPosts } from '@/lib/sanity/queries'
-import { absoluteUrl, site } from '@/lib/site'
+import { absoluteUrl, lockAndMercer, site } from '@/lib/site'
 
 /**
  * The homepage. One argument, made in order: who he is, what he runs, what he
@@ -238,9 +238,13 @@ export default async function Home() {
                   Piedmont Global
                 </a>
                 , and I founded{' '}
+                {/* His page at the studio, not the studio's home page. This is the
+                    most prominent contextual link between the two sites, and the
+                    page about him is the one that needs the vote to rank for his
+                    name; the studio home is already linked from the work below. */}
                 <a
                   className="co-inline"
-                  href="https://www.lockandmercer.com"
+                  href={lockAndMercer.teamProfile}
                   rel="noopener"
                   target="_blank"
                 >
