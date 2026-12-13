@@ -411,7 +411,7 @@ export default async function Home() {
               <article key={p.slug} className={`proj ${p.layout} rv`} aria-labelledby={`${p.slug}-h`}>
                 <div className="art">
                   <canvas className="artc" data-art={p.art} aria-hidden="true" />
-                  <p className="art__cap mono">
+                  <p className="art__cap mono" aria-hidden="true">
                     <span>Illustration · {p.artNote}</span>
                     <span>{p.urlLabel}</span>
                   </p>

@@ -30,6 +30,9 @@ function formatDate(value: string) {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    // Same zone as the archive, so a late-evening UTC time never shows a
+    // different day on the article than in the list.
+    timeZone: 'Africa/Nairobi',
   })
 }
 

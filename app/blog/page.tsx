@@ -44,8 +44,17 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogPage() {
-  const posts = await getAllPosts()
+  const fetched = await getAllPosts()
+  // An empty read is almost always an auth or network failure (the dataset is
+  // private, and a tokenless read returns zero rows with no error). Throwing
+  // fails the build, and on revalidation keeps the last good page cached
+  // instead of publishing an empty archive for an hour.
+  if (!fetched.length) throw new Error('blog: 0 posts returned from Sanity')
 
+  // One order for the page and its structured data: newest first.
+  const posts = [...fetched].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  )
 
   return (
     <>

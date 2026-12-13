@@ -28,7 +28,7 @@ const SUMMARY_FIELDS = groq`
 `
 
 const postsQuery = groq`
-  *[_type == "post" && !(noIndex == true)] | order(featured desc, publishedAt desc) {
+  *[_type == "post" && !(noIndex == true) && defined(publishedAt) && defined(category->title)] | order(featured desc, publishedAt desc) {
     ${SUMMARY_FIELDS}
   }
 `
