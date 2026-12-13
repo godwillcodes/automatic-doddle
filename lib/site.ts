@@ -127,6 +127,14 @@ export const aboutDates = { created: '2026-10-06', modified: '2026-10-06' } as c
  */
 export const staticPageDates = { modified: '2026-10-21' } as const
 
+/**
+ * The homepage's own copy date, kept apart from staticPageDates because the
+ * M-Pesa reference pages print that one as their "last reviewed" date, and
+ * redesigning the homepage is not a re-review of them. Bump when the
+ * homepage's copy changes.
+ */
+export const homeDates = { modified: '2026-12-13' } as const
+
 /** Absolute URL for a site-relative path. Always use this for metadata. */
 export function absoluteUrl(path = '/'): string {
   return new URL(path, `${siteUrl}/`).toString().replace(/\/$/, '') || siteUrl

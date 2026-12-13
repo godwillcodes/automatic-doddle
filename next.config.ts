@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
      */
     loaderFile: './lib/sanity/imageLoader.ts',
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // Local photographs are 640px and Sanity figures bypass the optimizer, so
+    // widths past 1200 only bought duplicate transformations of the same file.
+    deviceSizes: [640, 750, 828, 1080, 1200],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],

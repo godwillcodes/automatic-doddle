@@ -159,7 +159,7 @@ export const notes: Note[] = [
   },
   {
     title: 'The cutover runbook nobody writes',
-    line: 'DNS, certificates and mail during a migration, in the order that keeps a business trading.',
+    line: 'DNS, certificates and mail, in the order that keeps a business trading.',
     href: `${lockAndMercer.url}/notes/the-cutover-runbook`,
   },
   {
@@ -169,7 +169,7 @@ export const notes: Note[] = [
   },
   {
     title: 'A station site should know if it is on air',
-    line: 'Reading broadcast state instead of typing it into a CMS.',
+    line: 'Reading broadcast state so the website cannot contradict the transmitter.',
     href: `${lockAndMercer.url}/notes/a-station-site-should-know-if-its-on-air`,
   },
   {

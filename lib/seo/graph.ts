@@ -1,5 +1,5 @@
 import { education, photographs, primaryPhotograph, record, type Faq } from '@/lib/person'
-import { aboutDates, absoluteUrl, employer, lockAndMercer, site, siteUrl } from '@/lib/site'
+import { aboutDates, absoluteUrl, employer, homeDates, lockAndMercer, site, siteUrl } from '@/lib/site'
 
 /**
  * One @graph per page.
@@ -218,9 +218,12 @@ function pageNode(
   extra: Node = {}
 ): Node {
   const url = absoluteUrl(path)
+  // The root URL has no trailing slash, but every other node on it uses
+  // `${siteUrl}/#…`; keep the homepage's WebPage id in the same form.
+  const idBase = path === '/' ? `${siteUrl}/` : url
   return {
     '@type': type,
-    '@id': `${url}#webpage`,
+    '@id': `${idBase}#webpage`,
     url,
     name,
     description,
@@ -243,6 +246,7 @@ const graph = (nodes: Node[]) => ({ '@context': 'https://schema.org', '@graph': 
  */
 export function homeGraph(faqs: Faq[]) {
   const page = pageNode('WebPage', '/', site.title, site.description, {
+    dateModified: homeDates.modified,
     mainEntity: personRef,
     primaryImageOfPage: { '@id': `${siteUrl}/#primaryimage` },
   })

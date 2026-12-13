@@ -1,37 +1,49 @@
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google'
+import { JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 
 import './globals.css'
+import './signal.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import LiveSignal from '@/components/LiveSignal'
 import { primaryPhotograph } from '@/lib/person'
 import { absoluteUrl, site, siteUrl } from '@/lib/site'
 
-// Schibsted Grotesk, variable 400–900 — the one face the whole site is set
-// in. A grotesk drawn for a newsroom, so it holds at 96px on the name and at
-// 13px on a date without needing a second family to do either job.
-const schibsted = Schibsted_Grotesk({
-  variable: '--font-schibsted',
+// Space Grotesk carries everything from the 168px name to body copy; the
+// ss01/ss02 alternates are switched on in signal.css.
+const space = Space_Grotesk({
+  variable: '--font-space',
   subsets: ['latin'],
-  style: ['normal', 'italic'],
   display: 'swap',
   preload: true,
 })
 
-// Code only: article snippets, the Daraja result codes. Not preloaded — most
-// pages never set a character in it.
+// Labels, dates, the clock and code. Preloaded: the header uses it above the
+// fold on every page.
 const jetbrains = JetBrains_Mono({
   variable: '--font-jetbrains',
   subsets: ['latin'],
   weight: ['400', '500'],
   display: 'swap',
-  preload: false,
+  preload: true,
 })
+
+/*
+ * Runs before first paint: marks JS as available (CSS gates the reveal and
+ * menu behaviour on .js), and applies a stored theme or paused-motion choice
+ * so a returning visitor never sees the default flash first. Reduced-motion
+ * visitors start paused unless they have pressed play before (gb-motion=on).
+ */
+const PREPAINT = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('gb-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);var m=localStorage.getItem('gb-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('paused');}catch(e){}})();`
 
 // The browser chrome on a phone matches the page ground instead of
 // defaulting to white above an off-white page.
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0B0F0D' },
+    { media: '(prefers-color-scheme: light)', color: '#ECEDE4' },
+  ],
+  colorScheme: 'dark light',
 }
 
 export const metadata: Metadata = {
@@ -98,11 +110,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${schibsted.variable} ${jetbrains.variable}`}
-    >
-      <body className="bg-paper text-ink antialiased">
+    <html lang="en" className={`${space.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREPAINT }} />
+      </head>
+      <body>
         {/* React hoists this into <head>. It lives here rather than in
             `alternates` because child routes replace that object wholesale
             when they set their canonical, and the feed must be discoverable
@@ -113,17 +125,17 @@ export default function RootLayout({
           title="Godwill Barasa — Writing"
           href="/feed.xml"
         />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
-        >
+        <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <Header />
-        <main id="main-content" className="co-page">
-          {children}
-        </main>
-        <Footer />
+        <LiveSignal />
+        <div className="page">
+          <Header />
+          <main id="main-content" className="co-page">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   )

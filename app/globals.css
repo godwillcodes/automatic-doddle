@@ -1,65 +1,61 @@
 @import "tailwindcss";
 
 /*
- * godwillbarasa.com — design system (October 2026).
+ * godwillbarasa.com — Tailwind bridge and inner-page components.
  *
- * Black and white. White ground, black ink, neutral greys for secondary text
- * and rules, and nothing else: no hue anywhere in the interface, and the
- * photographs are set in black and white to match.
+ * The visual system itself (tokens, header, homepage, footer, motion) lives
+ * in app/signal.css, ported from the "Live Signal" design. This file maps the
+ * token NAMES the components have always used (bg-paper, text-ink,
+ * border-rule …) onto that system's custom properties, so every utility
+ * follows the theme toggle without per-component edits.
  *
- * With no colour to lean on, links are told apart by underline, not hue:
- * links in running text are always underlined, standalone links carry an
- * arrow and a light underline, and anything clickable underlines on hover.
- * Primary actions are solid black.
- *
- * Token NAMES are inherited from earlier designs so every Tailwind utility in
- * the components (bg-paper, text-ink, text-accent …) keeps resolving; the
- * values are now all neutral. accent, live and alert resolve to black.
- *
- * Contrast, measured against WCAG 2.x:
- *   on paper   #ffffff — ink 21.0 · ink-2 17.4 · stone 8.9 · faint 5.7
- *   on paper-2 #f4f4f4 — ink 19.1 · ink-2 15.8 · stone 8.1 · faint 5.2
- * Every text token clears AA (4.5:1) on both surfaces.
+ * Colour roles: signal is the one accent (live state, the primary action,
+ * the underline under a link); ink and muted carry all text. Measured
+ * against WCAG 2.x in both themes, every text token clears AA on bg and on
+ * surface.
  */
 @theme {
-  --color-paper: #ffffff;
-  /* Recessed surfaces: footer, panels, inline code, callouts. */
-  --color-paper-2: #f4f4f4;
-  --color-ink: #000000;
-  /* Reading ink: long-form body copy, a step softer than headings. */
-  --color-ink-2: #1a1a1a;
-  --color-stone: #4a4a4a;
-  --color-faint: #666666;
-  --color-rule: #e6e6e6;
-  --color-rule-dk: #c8c8c8;
-  /* Interactive, status and error roles, kept as names so the components
-     need no edits — all black now. */
-  --color-accent: #000000;
-  --color-accent-lo: #333333;
-  --color-live: #000000;
-  --color-alert: #000000;
+  --color-paper: var(--bg);
+  /* Recessed surfaces: panels, inline code, callouts. */
+  --color-paper-2: var(--surface);
+  --color-ink: var(--ink);
+  /* Reading ink for long-form body copy. */
+  --color-ink-2: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  --color-stone: var(--muted);
+  --color-faint: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-dk: var(--rule-strong);
+  /* Links, focus and the primary action. */
+  --color-accent: var(--signal-text);
+  --color-accent-lo: var(--signal-text);
+  --color-live: var(--signal-text);
+  --color-alert: var(--alert);
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /*
- * Font stacks. next/font defines --font-schibsted / --font-jetbrains at
- * runtime, so these cannot live in @theme (whose values must resolve at build
- * time). Plain root variables, resolved at point of use, work for both the
- * utilities and the hand-written rules.
+ * Font stacks. next/font defines --font-space / --font-jetbrains at runtime,
+ * so these cannot live in @theme (whose values must resolve at build time).
  */
 :root {
   --rule-w: 1px;
-  --wrap: 1200px;
-  --gutter: clamp(20px, 4vw, 48px);
   --header-h: 64px;
-  --radius: 8px;
-  --font-site-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, sans-serif;
-  /* One family. The alias survives for any rule that still asks for it. */
+  /* Inner pages share the homepage's measure: .co-wrap matches .wrap. */
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --wrap: calc(1520px - 2 * var(--gutter));
+  --alert: #ff8a7a;
+  --font-site-sans: var(--font-space), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-site-serif: var(--font-site-sans);
   --font-site-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
+}
+:root[data-theme="light"] {
+  --alert: #b42318;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --alert: #b42318;
+  }
 }
 
 @theme inline {
@@ -69,44 +65,19 @@
 
 /*
  * Everything hand-written sits in Tailwind's own cascade layers, so a utility
- * on the same element (text-accent-lo, mt-4, text-[2rem]) always wins over a
- * component class. Unlayered rules would silently beat every utility.
+ * on the same element (mt-4, text-[2rem]) always wins over a component class.
  */
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* Anchored sections land below the sticky header, not under it. */
     scroll-padding-top: calc(var(--header-h) + 24px);
-    -webkit-text-size-adjust: 100%;
   }
 
-  body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-site-sans);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
-    overflow-x: clip;
-  }
-  @media (min-width: 768px) {
-    body {
-      font-size: 1.0625rem;
-    }
-  }
-
+  /* No colour here: headings inherit, so a heading inside the lime notes
+     panel takes the panel's ink instead of the page's. */
   h1,
   h2,
   h3,
   h4 {
-    color: var(--color-ink);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
     text-wrap: balance;
   }
 
@@ -121,14 +92,8 @@
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: #fff;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    background: var(--signal);
+    color: var(--on-signal);
   }
 }
 
@@ -257,8 +222,7 @@
     min-width: 0;
   }
   /* One measure for every page edge: header, content and footer align. */
-  .co-wrap,
-  .co-inner {
+  .co-wrap {
     width: 100%;
     max-width: calc(var(--wrap) + 2 * var(--gutter));
     margin-inline: auto;
@@ -294,13 +258,12 @@
     border-color: var(--color-ink);
   }
   .co-btn.primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #fff;
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--on-signal);
   }
   .co-btn.primary:hover {
-    background: var(--color-accent-lo);
-    border-color: var(--color-accent-lo);
+    filter: brightness(1.06);
   }
   .co-btn:disabled {
     opacity: 0.55;
@@ -320,38 +283,8 @@
   }
 
   /* Standalone links: a domain, a case study, "read all". */
-  .co-lnk {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 5px;
-    color: var(--color-accent);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--color-rule-dk);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    transition: text-decoration-color 0.2s var(--ease-editorial);
-  }
-  .co-lnk:hover {
-    text-decoration-color: currentColor;
-  }
-  .co-lnk.muted {
-    color: var(--color-ink);
-  }
 
   /* Links inside running text. */
-  .co-inline {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.2s var(--ease-editorial);
-  }
-  .co-inline:hover {
-    text-decoration-color: currentColor;
-  }
 
   /* Supporting copy under a summary. */
   .co-detail {
@@ -366,23 +299,6 @@
   }
 
   /* Live status: a dot plus the word, so it never relies on colour. */
-  .co-dot {
-    display: inline-block;
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-live);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-live) 16%, transparent);
-  }
-  .co-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--color-live);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
 
   .co-handle {
     color: var(--color-faint);
@@ -390,213 +306,7 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Header                                                             */
-  /* ---------------------------------------------------------------- */
-
-  .co-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--color-paper) 84%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
-    backdrop-filter: saturate(180%) blur(14px);
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-header-in {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    height: var(--header-h);
-  }
-  .co-brand {
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-  }
-  .co-clock {
-    color: var(--color-faint);
-    font-size: 0.8125rem;
-    white-space: nowrap;
-  }
-  .co-clock b {
-    color: var(--color-ink);
-    font-weight: 500;
-  }
-
-  .co-menu-btn {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 0 14px;
-    border: var(--rule-w) solid var(--color-rule-dk);
-    border-radius: 999px;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .co-menu-btn-bars {
-    position: relative;
-    display: block;
-    width: 14px;
-    height: 8px;
-  }
-  .co-menu-btn-bars i {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    border-radius: 1px;
-    background: currentColor;
-    transition: transform 0.3s var(--ease-editorial), top 0.3s var(--ease-editorial);
-  }
-  .co-menu-btn-bars i:first-child {
-    top: 0;
-  }
-  .co-menu-btn-bars i:last-child {
-    top: calc(100% - 1.5px);
-  }
-  .co-menu-btn[aria-expanded="true"] .co-menu-btn-bars i:first-child {
-    top: calc(50% - 0.75px);
-    transform: rotate(45deg);
-  }
-  .co-menu-btn[aria-expanded="true"] .co-menu-btn-bars i:last-child {
-    top: calc(50% - 0.75px);
-    transform: rotate(-45deg);
-  }
-
-  .co-nav a {
-    color: var(--color-stone);
-    font-weight: 500;
-    transition:
-      color 0.2s var(--ease-editorial),
-      background-color 0.2s var(--ease-editorial);
-  }
-  .co-nav a:hover,
-  .co-nav a[aria-current] {
-    color: var(--color-ink);
-  }
-
-  .co-menu-social {
-    display: flex;
-    gap: 6px;
-  }
-  .co-menu-social a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 999px;
-    color: var(--color-stone);
-    border: var(--rule-w) solid var(--color-rule);
-    background: var(--color-paper);
-  }
-  .co-menu-social a:hover {
-    color: var(--color-ink);
-    border-color: var(--color-rule-dk);
-  }
-  .co-menu-social svg {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-  }
-
-  /* Phone and small tablet: one 64px row, everything else in a panel. */
-  @media (max-width: 899px) {
-    .co-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      display: none;
-      padding: 8px var(--gutter) 28px;
-      background: var(--color-paper);
-      border-bottom: var(--rule-w) solid var(--color-rule);
-      box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.14);
-    }
-    .co-menu.is-open {
-      display: block;
-      opacity: 1;
-      transform: none;
-      transition:
-        opacity 0.25s var(--ease-editorial),
-        transform 0.25s var(--ease-editorial),
-        display 0.25s allow-discrete;
-    }
-    @starting-style {
-      .co-menu.is-open {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-    }
-    .co-nav {
-      display: grid;
-    }
-    .co-nav a {
-      display: flex;
-      align-items: center;
-      min-height: 56px;
-      border-bottom: var(--rule-w) solid var(--color-rule);
-      color: var(--color-ink);
-      font-size: 1.375rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .co-nav a[aria-current] {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-    .co-menu .co-clock {
-      display: block;
-      margin-top: 20px;
-    }
-    .co-menu-social {
-      margin-top: 16px;
-    }
-  }
-
-  /* Desktop: the panel dissolves and its children sit in the bar. */
-  @media (min-width: 900px) {
-    .co-menu-btn {
-      display: none;
-    }
-    .co-menu {
-      display: contents;
-    }
-    .co-nav {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      margin-left: auto;
-    }
-    .co-nav a {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.875rem;
-    }
-    .co-nav a:hover {
-      background: rgb(0 0 0 / 0.05);
-    }
-    .co-nav a[aria-current] {
-      background: rgb(0 0 0 / 0.07);
-    }
-    .co-menu .co-clock {
-      padding-left: 20px;
-      border-left: var(--rule-w) solid var(--color-rule);
-    }
-    .co-menu-social {
-      display: none;
-    }
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Homepage                                                           */
+  /* Shared: section heads, the dated record, disclosures            */
   /* ---------------------------------------------------------------- */
 
   /*
@@ -607,201 +317,15 @@
    *   tablet  intro across the top, then body and portrait side by side
    *   desktop intro and body on the left, portrait on the right
    */
-  .co-hero {
-    display: grid;
-    grid-template-areas: "intro" "body" "portrait";
-    row-gap: clamp(20px, 2.4vw, 28px);
-    padding-block: clamp(48px, 8vw, 112px) clamp(40px, 5vw, 64px);
-  }
-  .co-hero-intro {
-    grid-area: intro;
-  }
-  .co-hero-body {
-    grid-area: body;
-  }
-  .co-hero .co-portrait {
-    grid-area: portrait;
-    margin-top: clamp(16px, 4vw, 28px);
-  }
-  @media (min-width: 640px) {
-    .co-hero {
-      grid-template-areas: "intro intro" "body portrait";
-      grid-template-columns: minmax(0, 1fr) clamp(200px, 30vw, 260px);
-      column-gap: 32px;
-      align-items: end;
-    }
-    .co-hero .co-portrait {
-      margin-top: 0;
-    }
-  }
-  @media (min-width: 1024px) {
-    .co-hero {
-      grid-template-areas: "intro portrait" "body portrait";
-      grid-template-columns: minmax(0, 1fr) 340px;
-      grid-template-rows: auto 1fr;
-      column-gap: clamp(48px, 6vw, 96px);
-    }
-    .co-hero-intro {
-      align-self: start;
-    }
-  }
-  .co-eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    color: var(--color-stone);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .co-eyebrow .sep {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: var(--color-rule-dk);
-  }
   /* On a phone the line would break after a separator and leave the dot
      hanging; two plain lines read better than a wrapped one. */
-  @media (max-width: 599px) {
-    .co-eyebrow {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-    .co-eyebrow .sep {
-      display: none;
-    }
-  }
-  .co-name {
-    margin-top: 20px;
-    font-size: clamp(3rem, 7.4vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-  }
-  .co-thesis {
-    margin-top: clamp(20px, 2.4vw, 28px);
-    max-width: 22ch;
-    color: var(--color-ink);
-    font-size: clamp(1.5rem, 2.7vw, 2.25rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
-  .co-hero-copy {
-    max-width: 58ch;
-    color: var(--color-stone);
-    line-height: 1.65;
-  }
-  .co-hero-copy p + p {
-    margin-top: 0.9em;
-  }
   /* Wide screens: the intro flows through two balanced columns, so the text
      block runs the full width of its column instead of stopping short of the
      portrait at a single 60-character measure. */
-  @media (min-width: 1200px) {
-    .co-thesis {
-      max-width: 30ch;
-    }
-    .co-hero-copy {
-      max-width: none;
-      columns: 2;
-      column-gap: 40px;
-    }
-  }
-  .co-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    margin-top: clamp(28px, 3vw, 36px);
-  }
-  .co-actions .meta {
-    padding-left: 4px;
-  }
-
-  .co-portrait {
-    width: 100%;
-    max-width: 340px;
-  }
-  .co-portrait img {
-    filter: grayscale(1);
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
-    background: var(--color-rule);
-  }
-  .co-portrait figcaption {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 12px;
-  }
 
   /* Four verified facts, set as a ruled row. */
-  .co-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-fact {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 6px;
-    padding: 20px 20px 22px 0;
-  }
-  .co-fact:nth-child(2n) {
-    padding-left: 20px;
-    border-left: var(--rule-w) solid var(--color-rule);
-  }
-  .co-fact:nth-child(-n + 2) {
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-fact dd {
-    color: var(--color-ink);
-    font-size: clamp(1.25rem, 2vw, 1.625rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-  }
-  .co-fact dd small {
-    color: var(--color-faint);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-  @media (min-width: 768px) {
-    .co-facts {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .co-fact,
-    .co-fact:nth-child(2n) {
-      padding: 24px 24px 26px;
-      border-left: var(--rule-w) solid var(--color-rule);
-    }
-    .co-fact:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-    .co-fact:nth-child(-n + 2) {
-      border-bottom: 0;
-    }
-  }
 
   /* Sections: hairline, a head that states what follows, then the thing. */
-  .co-section {
-    padding-top: clamp(80px, 10vw, 136px);
-  }
-  .co-section:last-child {
-    padding-bottom: clamp(80px, 10vw, 136px);
-  }
   .co-sec-head {
     display: grid;
     gap: 12px 48px;
@@ -828,172 +352,8 @@
   }
 
   /* In production: one ruled row per platform. */
-  .co-platforms {
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-  }
-  .co-platform {
-    display: grid;
-    gap: 14px;
-    padding-block: clamp(28px, 3.4vw, 40px);
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-platform h3 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-  }
-  .co-platform-id {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .co-platform-summary {
-    color: var(--color-ink-2);
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-  .co-platform-body {
-    display: grid;
-    gap: 10px;
-    max-width: 64ch;
-  }
-  .co-stack {
-    color: var(--color-faint);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-  .co-platform-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-  }
-  @media (min-width: 900px) {
-    .co-platform {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
-      column-gap: clamp(24px, 3vw, 48px);
-      align-items: start;
-    }
-    .co-platform-links {
-      flex-direction: column;
-      align-items: flex-end;
-      padding-top: 6px;
-    }
-  }
 
   /* Writing: six pieces from here, the studio notes alongside. */
-  .co-writing {
-    display: grid;
-    gap: clamp(48px, 6vw, 72px);
-  }
-  @media (min-width: 1024px) {
-    .co-writing {
-      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-      column-gap: clamp(40px, 5vw, 72px);
-    }
-  }
-  .co-posts {
-    display: grid;
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-  }
-  @media (min-width: 700px) {
-    .co-posts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(24px, 3vw, 40px);
-    }
-  }
-  .co-posts > li {
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-post {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 100%;
-    padding-block: 24px 28px;
-  }
-  .co-post h3 {
-    font-size: 1.1875rem;
-    letter-spacing: -0.018em;
-    line-height: 1.3;
-    transition: color 0.2s var(--ease-editorial);
-  }
-  .co-post p {
-    color: var(--color-stone);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-  }
-  .co-post:hover h3 {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-  .co-post-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-  }
-  .co-writing-more {
-    margin-top: 28px;
-  }
-
-  .co-notes {
-    align-self: start;
-  }
-  @media (min-width: 1024px) {
-    .co-notes {
-      position: sticky;
-      top: calc(var(--header-h) + 32px);
-    }
-  }
-  .co-notes-head {
-    display: grid;
-    gap: 4px;
-    padding-block: 22px 16px;
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-notes-head h3 {
-    font-size: 1.0625rem;
-    letter-spacing: -0.012em;
-  }
-  .co-note {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 12px;
-    padding-block: 14px;
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-note-title {
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    transition: color 0.2s var(--ease-editorial);
-  }
-  .co-note-line {
-    grid-column: 1;
-    color: var(--color-faint);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-  }
-  .co-note .arw {
-    grid-row: 1;
-    grid-column: 2;
-    color: var(--color-faint);
-    font-size: 0.875rem;
-  }
-  .co-note:hover .co-note-title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-  .co-note:hover .arw {
-    color: var(--color-ink);
-  }
-  .co-notes-foot {
-    margin-top: 18px;
-  }
 
   /* The dated record — shared by the homepage and /about. */
   .co-ledger {
@@ -1061,138 +421,10 @@
   }
 
   /* Built elsewhere: two even columns of ruled entries. */
-  .co-elsewhere {
-    display: grid;
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-  }
-  @media (min-width: 768px) {
-    .co-elsewhere {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(32px, 4vw, 64px);
-    }
-  }
-  .co-else {
-    display: grid;
-    align-content: start;
-    gap: 6px;
-    padding-block: 22px 24px;
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-else-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-  }
-  .co-else h3 {
-    font-size: 1.125rem;
-    letter-spacing: -0.015em;
-  }
-  .co-else p {
-    max-width: 58ch;
-    color: var(--color-stone);
-    font-size: 0.9375rem;
-    line-height: 1.55;
-  }
-  .co-else-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    margin-top: 4px;
-  }
 
   /* Photographs: black and white, at a size the 640px sources stay sharp at. */
-  .co-photos {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(62vw, 240px);
-    gap: 16px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    padding-bottom: 4px;
-  }
-  .co-photos > li {
-    scroll-snap-align: start;
-  }
-  @media (min-width: 1024px) {
-    .co-photos {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
-    }
-  }
-  .co-photo img {
-    filter: grayscale(1);
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
-    background: var(--color-rule);
-  }
-  .co-photo figcaption {
-    margin-top: 10px;
-  }
 
   /* Questions: the head holds the left column, answers fill the right. */
-  .co-faq {
-    display: grid;
-    gap: 0 clamp(40px, 6vw, 96px);
-  }
-  @media (min-width: 1024px) {
-    .co-faq {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      align-items: start;
-    }
-    .co-faq .co-sec-head {
-      position: sticky;
-      top: calc(var(--header-h) + 32px);
-      grid-template-columns: 1fr;
-    }
-  }
-  .co-faq-list {
-    border-top: var(--rule-w) solid var(--color-rule-dk);
-  }
-  .co-faq-list details {
-    border-bottom: var(--rule-w) solid var(--color-rule);
-  }
-  .co-faq-list summary {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    padding-block: 20px;
-    color: var(--color-ink);
-    font-size: 1.0625rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-    transition: color 0.2s var(--ease-editorial);
-  }
-  .co-faq-list summary:hover > span:first-child {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-  .co-faq-list .disc-mark {
-    flex: none;
-    color: var(--color-faint);
-    font-size: 1.25rem;
-    font-weight: 400;
-    line-height: 1;
-  }
-  .co-faq-list .prose-body {
-    max-width: 64ch;
-    padding-bottom: 22px;
-  }
 
   /* Disclosure: height animates via grid rows, no measuring in JS. */
   .disclosure-body {
@@ -1285,132 +517,6 @@
     .co-archive-main {
       display: contents;
     }
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Footer                                                             */
-  /* ---------------------------------------------------------------- */
-
-  .co-footer {
-    background: var(--color-paper-2);
-    border-top: var(--rule-w) solid var(--color-rule);
-    padding-block: clamp(64px, 8vw, 112px) 32px;
-  }
-  .co-foot-lead {
-    max-width: 18ch;
-    color: var(--color-ink);
-    font-size: clamp(2rem, 4.6vw, 3.75rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-    text-wrap: balance;
-  }
-  .co-foot-mail {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-top: clamp(20px, 2.6vw, 32px);
-    color: var(--color-accent);
-    font-size: clamp(1.125rem, 2.2vw, 1.625rem);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    word-break: break-all;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 6px;
-    transition: text-decoration-color 0.2s var(--ease-editorial);
-  }
-  .co-foot-mail:hover {
-    text-decoration-color: currentColor;
-  }
-  .co-foot-cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 24px;
-    margin-top: clamp(56px, 7vw, 96px);
-    padding-top: 32px;
-    border-top: var(--rule-w) solid var(--color-rule);
-  }
-  @media (min-width: 700px) and (max-width: 1023px) {
-    .co-foot-cols {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  /* Desktop: the address on the left, the index of profiles beside it. */
-  @media (min-width: 1024px) {
-    .co-foot-top {
-      display: grid;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-      column-gap: clamp(40px, 6vw, 96px);
-      align-items: start;
-    }
-    .co-foot-cols {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: 0;
-      gap: 44px 32px;
-    }
-  }
-  .co-foot-col h2 {
-    color: var(--color-faint);
-  }
-  .co-foot-col ul {
-    display: grid;
-    gap: 2px;
-  }
-  .co-foot-col a {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 8px;
-    min-height: 36px;
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: color 0.2s var(--ease-editorial);
-  }
-  .co-foot-col a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-  .co-foot-col svg {
-    width: 15px;
-    height: 15px;
-    fill: currentColor;
-    flex: none;
-    color: var(--color-faint);
-  }
-  .co-foot-col a:hover svg {
-    color: currentColor;
-  }
-  .co-foot-col .co-handle {
-    font-weight: 400;
-  }
-  /* Narrow columns: the handle always takes its own line, under the name
-     rather than under the icon, so every row has the same rhythm. */
-  @media (max-width: 699px) {
-    .co-foot-col a {
-      row-gap: 0;
-      padding-block: 4px;
-    }
-    .co-foot-col .co-handle {
-      flex-basis: 100%;
-    }
-    .co-foot-col a:has(svg) .co-handle {
-      padding-left: 23px;
-    }
-  }
-  .co-colophon {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: clamp(48px, 6vw, 72px);
-    padding-top: 24px;
-    border-top: var(--rule-w) solid var(--color-rule);
-    color: var(--color-faint);
   }
 
   /* ---------------------------------------------------------------- */

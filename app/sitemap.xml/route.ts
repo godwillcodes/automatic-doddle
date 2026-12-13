@@ -1,6 +1,6 @@
 import { photographs, primaryPhotograph } from '@/lib/person'
 import { getAllPosts } from '@/lib/sanity/queries'
-import { aboutDates, absoluteUrl, staticPageDates } from '@/lib/site'
+import { aboutDates, absoluteUrl, homeDates, staticPageDates } from '@/lib/site'
 
 /**
  * The sitemap, emitted by hand rather than through MetadataRoute.Sitemap.
@@ -66,7 +66,12 @@ export async function GET() {
    * when either does. Take whichever moved last rather than claiming a date
    * neither of them supports.
    */
-  const homeModified = [newestPost, new Date(aboutDates.modified).toISOString(), staticModified]
+  const homeModified = [
+    newestPost,
+    new Date(aboutDates.modified).toISOString(),
+    new Date(homeDates.modified).toISOString(),
+    staticModified,
+  ]
     .sort()
     .at(-1) as string
 
