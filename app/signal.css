@@ -54,7 +54,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-display);font-size:17px;line-height:1.55;
-  font-feature-settings:"ss01","ss02";-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  font-feature-settings:"ss01","ss02";-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* blueprint grid on paper in light theme only */
 :root[data-theme="light"] body{background-size:48px 48px;background-attachment:fixed}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) body{background-image:linear-gradient(rgba(15,26,22,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,26,22,.06) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}}
@@ -559,7 +559,6 @@ html:not(.js) .ctl .btn-i:not(.menu-b){display:none}
   .portrait img { position: absolute; inset: 0; }
   .ph img { position: absolute; inset: 0; }
   #field { display: block; }
-  html { overflow-x: clip; }
   /* The work heading's kicker sits outside the h2 so its text stays clean. */
   .work-head__t { grid-column: 1 / span 9; }
   .work-head__k { color: var(--muted); margin-bottom: 18px; }
@@ -589,4 +588,71 @@ html:not(.js) .ctl .btn-i:not(.menu-b){display:none}
     .js .nav.open { box-shadow: 0 30px 60px -10px rgba(0,0,0,.45), 0 0 0 100vmax color-mix(in srgb, var(--bg) 55%, transparent); max-height: calc(100dvh - 64px); overflow-y: auto; }
   }
   @media print { #field, .artc { display: none; } }
+}
+
+/* ============ ABOUT ============
+   The biography page: the homepage's hero and record, plus an identity
+   sheet of verified facts, numbered biography paragraphs on a sticky rail,
+   and the profiles as a ruled index. */
+@layer components {
+  .ab-hero { padding-bottom: 0; }
+  .ab-hero .hero-display { max-width: 13em; }
+
+  /* Identity sheet: a ruled four-column spec table. */
+  .ab-id { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--rule-strong); }
+  .ab-id > div { padding: 16px 20px 18px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; position: relative; }
+  .ab-id > div:not(:nth-child(4n + 1)) { padding-left: 20px; border-left: 1px solid var(--rule); }
+  .ab-id dt { color: var(--muted); font-size: 11px; }
+  .ab-id dd { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+  .ab-id dd small { display: block; margin-top: 3px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--signal-text); font-weight: 400; }
+  .ab-id > div::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--signal); transition: width 0.5s cubic-bezier(.2,.7,.2,1); }
+  .ab-id > div:not(:nth-child(4n + 1))::after { left: 0; }
+  .ab-id > div:hover::after { width: 100%; }
+
+  /* Biography: label on a sticky rail, paragraphs numbered in the margin. */
+  .ab-bio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .ab-bio__side { grid-column: 1 / span 4; position: sticky; top: 96px; align-self: start; display: grid; gap: 16px; }
+  .ab-bio__side .sh__k { grid-column: auto; padding-top: 0; }
+  .ab-bio__side h2 { font-size: clamp(40px, 4.8vw, 76px); line-height: 0.92; letter-spacing: -0.045em; font-weight: 600; }
+  .ab-bio__side p.muted { max-width: 22em; }
+  .ab-prose { grid-column: 5 / span 8; counter-reset: para; border-top: 1px solid var(--rule-strong); }
+  .ab-prose p { counter-increment: para; position: relative; padding: 22px 0 22px 64px; border-bottom: 1px solid var(--rule); font-size: 18px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 86%, var(--bg)); max-width: 44em; }
+  .ab-prose p::before { content: "¶" counter(para, decimal-leading-zero); position: absolute; left: 0; top: 27px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+  .ab-prose p:first-child { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink); }
+  .ab-prose p:first-child::before { color: var(--signal-text); top: 30px; }
+  .ab-prose a { color: var(--ink); text-decoration-color: var(--signal); text-underline-offset: 0.2em; }
+  .ab-prose a:hover { color: var(--signal-text); }
+
+  /* Profiles: one ruled row each, the URL in mono. */
+  .ab-profiles { border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .ab-profiles li { border-bottom: 1px solid var(--rule); }
+  .ab-profiles a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 20px; align-items: baseline; gap: 4px 12px; padding: 18px 0; min-height: 60px; text-decoration: none; position: relative; }
+  .ab-profiles a > .mono:first-child { color: var(--muted); font-size: 11px; }
+  .ab-profiles strong { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+  .ab-profiles__url { color: var(--muted); text-transform: none; font-size: 12px; overflow-wrap: anywhere; text-align: right; }
+  .ab-profiles i { font-style: normal; font-family: var(--f-mono); color: var(--muted); transition: transform 0.3s; }
+  .ab-profiles a:hover strong, .ab-profiles a:hover i { color: var(--signal-text); }
+  .ab-profiles a:hover i { transform: translate(3px, -3px); }
+
+  @media (max-width: 1180px) {
+    .ab-id { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ab-id > div:not(:nth-child(4n + 1)) { padding-left: 0; border-left: 0; }
+    .ab-id > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--rule); }
+  }
+  @media (max-width: 900px) {
+    .ab-bio__side, .ab-prose { grid-column: 1 / -1; position: static; }
+    .ab-profiles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .ab-id { grid-template-columns: 1fr; }
+    .ab-id > div:nth-child(even) { padding-left: 0; border-left: 0; }
+    .ab-id dd { font-size: 17px; }
+    .ab-prose p { padding-left: 0; padding-top: 36px; font-size: 16.5px; }
+    .ab-prose p::before { top: 14px; }
+    .ab-prose p:first-child { font-size: 19px; }
+    .ab-prose p:first-child::before { top: 14px; }
+    .ab-profiles a { grid-template-columns: 40px minmax(0, 1fr) 20px; }
+    .ab-profiles__url { grid-column: 2; grid-row: 2; text-align: left; }
+    .ab-profiles i { grid-column: 3; grid-row: 1; }
+  }
 }
