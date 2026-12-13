@@ -68,5 +68,5 @@ export const PILLAR_SLUGS = PILLAR_STAGES.flatMap((s) => s.slugs)
  */
 export const OUT_OF_SCOPE = {
   text: 'Your first STK Push, step by step',
-  note: 'This pillar starts after that. For a beginner walkthrough, the dedicated tutorial series elsewhere is a better use of your time.',
+  note: 'This collection starts after that. For a beginner walkthrough, start with Safaricom’s own Daraja documentation and sandbox.',
 }

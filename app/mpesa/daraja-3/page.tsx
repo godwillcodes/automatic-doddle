@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import MpesaHero from '@/components/MpesaHero'
 import StructuredData from '@/components/StructuredData'
 import { darajaThreeGraph } from '@/lib/seo/graph'
 import { absoluteUrl, site, staticPageDates } from '@/lib/site'
@@ -38,23 +39,32 @@ export const metadata: Metadata = {
  * post-3.0 go-live, because I have not published one — see the open question.
  */
 export default function DarajaThreePage() {
+  // Prose date; the structured data keeps the ISO form.
+  const reviewedOn = new Date(staticPageDates.modified).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Africa/Nairobi',
+  })
   const graph = darajaThreeGraph(title, description, staticPageDates.modified)
 
   return (
-    <div className="co-wrap co-pillar">
+    <>
       <StructuredData graph={graph} />
-
-      <header className="co-pillar-head">
-        <p className="meta">
-          <Link href="/mpesa">M-Pesa</Link> · Reference
-        </p>
-        <h1>What Daraja 3.0 changed, and what it did not</h1>
-        <p className="co-pillar-lede">
-          The short version: your existing integration still works. The endpoints did
-          not move, the OAuth flow did not change, and the callback payload has the
-          same shape. The new APIs are additions that sit beside the old ones.
-        </p>
-      </header>
+      <MpesaHero
+        kicker="Reference"
+        title="What Daraja 3.0 changed, and what it did not"
+        art="ring"
+        artNote="the old surface, unchanged"
+        lede={
+          <p>
+            The short version: your existing integration still works. The endpoints did not
+            move, the OAuth flow did not change, and the callback payload has the same shape. The
+            new APIs are additions that sit beside the old ones.
+          </p>
+        }
+      />
+      <div className="wrap co-pillar mp-body" data-section="reading">
 
       <section className="co-scope">
         <h2 className="meta">If you only need one answer</h2>
@@ -69,8 +79,9 @@ export default function DarajaThreePage() {
         </p>
       </section>
 
-      <section className="co-stage">
+      <section className="co-stage" id="unchanged">
         <div className="co-stage-head">
+          <p className="co-stage-k mono">01 · Unchanged</p>
           <h2>What did not change</h2>
           <p className="co-detail m-0">
             The part most integrators need first, and the part launch coverage mostly
@@ -103,8 +114,9 @@ export default function DarajaThreePage() {
         </p>
       </section>
 
-      <section className="co-stage">
+      <section className="co-stage" id="whats-new">
         <div className="co-stage-head">
+          <p className="co-stage-k mono">02 · New</p>
           <h2>What is new</h2>
           <p className="co-detail m-0">
             New APIs alongside the old ones. You need none of them to keep collecting
@@ -139,8 +151,9 @@ export default function DarajaThreePage() {
         </p>
       </section>
 
-      <section className="co-stage">
+      <section className="co-stage" id="self-service-go-live">
         <div className="co-stage-head">
+          <p className="co-stage-k mono">03 · Open question</p>
           <h2>The open question: is go-live really self-service now?</h2>
           <p className="co-detail m-0">The claim I cannot yet confirm or refute.</p>
         </div>
@@ -151,7 +164,7 @@ export default function DarajaThreePage() {
         </p>
         <p>
           <strong>Safaricom’s own developer portal does not document this.</strong> I
-          read it on {staticPageDates.modified}: it presents Daraja 3.0, describes
+          read it on {reviewedOn}: it presents Daraja 3.0, describes
           creating an account and a sandbox app, and carries testimonials saying
           “going live is a smooth process”. There is no documented self-service
           approval flow, and no production-approval workflow described at all.
@@ -173,8 +186,9 @@ export default function DarajaThreePage() {
         </p>
       </section>
 
-      <section className="co-stage">
+      <section className="co-stage" id="unresolved">
         <div className="co-stage-head">
+          <p className="co-stage-k mono">04 · Unresolved</p>
           <h2>Still unresolved</h2>
           <p className="co-detail m-0">What the upgrade did not fix.</p>
         </div>
@@ -207,10 +221,11 @@ export default function DarajaThreePage() {
           integrations. The new-API list and the capacity figure come from launch
           reporting and are labelled as such. The onboarding section records what
           Safaricom’s portal does and does not say, read on{' '}
-          {staticPageDates.modified}. Where I have not done something myself, the page
+          {reviewedOn}. Where I have not done something myself, the page
           says so.
         </p>
       </section>
-    </div>
+      </div>
+    </>
   )
 }

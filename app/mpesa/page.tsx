@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import MpesaHero from '@/components/MpesaHero'
 import StructuredData from '@/components/StructuredData'
 import { ALL_CODES } from '@/lib/mpesa'
 import { OUT_OF_SCOPE, PILLAR_STAGES } from '@/lib/mpesa-pillar'
@@ -63,27 +64,52 @@ export default async function MpesaPillar() {
   )
 
   return (
-    <div className="co-wrap co-pillar">
+    <>
       <StructuredData graph={graph} />
+      <MpesaHero
+        kicker="Field notes · M-Pesa"
+        title="M-Pesa in production"
+        art="pulse"
+        artNote="request and callback"
+        back={false}
+        lede={
+          <p>
+            This starts after the first payment works: the callback that never arrives, the
+            customer charged twice, the ledger that disagrees with Safaricom on a Monday morning.
+          </p>
+        }
+        sub={
+          <p>
+            {total} field notes from four platforms I built and still run, plus a{' '}
+            <Link href="/mpesa/result-codes">searchable result-code reference</Link> and{' '}
+            <Link href="/mpesa/daraja-3">what Daraja 3.0 changed</Link>.
+          </p>
+        }
+      />
+      <div className="wrap mp-stagebar">
+        <nav aria-label="Integration stages">
+        <ol className="wr-stages">
+          {staged.map((st, i) => (
+            <li key={st.id}>
+              <span className="mono">S.{String(i + 1).padStart(2, '0')}</span>
+              <a href={`#${st.id}`}>{st.title}</a>
+              <span className="mono muted">
+                {st.posts.length} {st.posts.length === 1 ? 'piece' : 'pieces'}
+              </span>
+            </li>
+          ))}
+        </ol>
+        </nav>
+      </div>
+      <div className="wrap co-pillar mp-body" data-section="reading">
 
-      <header className="co-pillar-head">
-        <p className="meta">Field notes · M-Pesa</p>
-        <h1>M-Pesa in production</h1>
-        <p className="co-pillar-lede">
-          This starts after the first payment works: the callback that never arrives,
-          the customer charged twice, the ledger that disagrees with Safaricom on a
-          Monday morning.
-        </p>
-        <p className="co-pillar-sub">
-          {total} field notes from four platforms I built and still run, plus a{' '}
-          <Link href="/mpesa/result-codes">searchable result-code reference</Link> and{' '}
-          <Link href="/mpesa/daraja-3">what Daraja 3.0 changed</Link>.
-        </p>
-      </header>
-
-      {staged.map((stage) => (
+      {staged.map((stage, si) => (
         <section key={stage.id} id={stage.id} className="co-stage">
           <div className="co-stage-head">
+            <p className="co-stage-k mono">
+              S.{String(si + 1).padStart(2, '0')} · {stage.posts.length}{' '}
+              {stage.posts.length === 1 ? 'piece' : 'pieces'}
+            </p>
             <h2>{stage.title}</h2>
             <p className="co-detail m-0">{stage.standfirst}</p>
           </div>
@@ -140,6 +166,7 @@ export default async function MpesaPillar() {
           <strong>{OUT_OF_SCOPE.text}.</strong> {OUT_OF_SCOPE.note}
         </p>
       </section>
-    </div>
+      </div>
+    </>
   )
 }

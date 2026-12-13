@@ -472,7 +472,7 @@ export function mpesaPillarGraph(
     personNode(false),
     websiteNode(),
     page,
-    breadcrumbs([{ name: 'M-Pesa', path: '/mpesa' }]),
+    breadcrumbs([{ name: 'M-Pesa in production', path: '/mpesa' }]),
   ])
 }
 
@@ -496,7 +496,7 @@ export function codeReferenceGraph(
     websiteNode(),
     page,
     breadcrumbs([
-      { name: 'M-Pesa', path: '/mpesa' },
+      { name: 'M-Pesa in production', path: '/mpesa' },
       { name: 'Result codes', path: '/mpesa/result-codes' },
     ]),
     {
@@ -530,7 +530,7 @@ export function darajaThreeGraph(title: string, description: string, modified: s
     websiteNode(),
     page,
     breadcrumbs([
-      { name: 'M-Pesa', path: '/mpesa' },
+      { name: 'M-Pesa in production', path: '/mpesa' },
       { name: 'Daraja 3.0', path: '/mpesa/daraja-3' },
     ]),
     {
@@ -539,7 +539,9 @@ export function darajaThreeGraph(title: string, description: string, modified: s
       url,
       headline: title,
       description,
-      datePublished: modified,
+      // First published with the page on 21 Oct 2026; only dateModified
+      // moves when the page is reviewed again.
+      datePublished: '2026-10-21',
       dateModified: modified,
       inLanguage: 'en',
       author: personRef,

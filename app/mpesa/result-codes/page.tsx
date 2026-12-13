@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import CodeTable from '@/components/CodeTable'
+import MpesaHero from '@/components/MpesaHero'
 import StructuredData from '@/components/StructuredData'
 import { ALL_CODES, ERROR_CODES, RESULT_CODES } from '@/lib/mpesa'
 import { codeReferenceGraph } from '@/lib/seo/graph'
@@ -39,23 +40,32 @@ export const metadata: Metadata = {
  * article — it is a maintained table whose value is being correct and linkable.
  */
 export default function ResultCodesPage() {
+  // Prose date; the structured data keeps the ISO form.
+  const reviewedOn = new Date(staticPageDates.modified).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Africa/Nairobi',
+  })
   const graph = codeReferenceGraph(title, description, staticPageDates.modified, ALL_CODES)
 
   return (
-    <div className="co-wrap co-pillar">
+    <>
       <StructuredData graph={graph} />
-
-      <header className="co-pillar-head">
-        <p className="meta">
-          <Link href="/mpesa">M-Pesa</Link> · Reference
-        </p>
-        <h1>Daraja result codes and API errors</h1>
-        <p className="co-pillar-lede">
-          Safaricom does not publish a consolidated list. This is the one I keep,
-          from {RESULT_CODES.length} result codes and {ERROR_CODES.length} API errors
-          I have hit running M-Pesa on four platforms.
-        </p>
-      </header>
+      <MpesaHero
+        kicker="Reference"
+        title="M-Pesa Daraja result codes and API errors"
+        art="reroute"
+        artNote="every code routed to its cause"
+        lede={
+          <p>
+            Safaricom does not publish a consolidated list. This is the one I keep, from{' '}
+            {RESULT_CODES.length} result codes and {ERROR_CODES.length} API errors I have hit
+            running M-Pesa on four platforms.
+          </p>
+        }
+      />
+      <div className="wrap co-pillar mp-body" data-section="reading">
 
       {/* The distinction that causes the most wasted debugging time. */}
       <section className="co-scope">
@@ -79,6 +89,12 @@ export default function ResultCodesPage() {
           </Link>
           .
         </p>
+        <p className="m-0">
+          If no callback arrives at all, there is no ResultCode to look up here. Start with{' '}
+          <Link href="/blog/mpesa-callback-not-received">why M-Pesa callbacks never arrive</Link>
+          . For what the Daraja 3.0 platform did and did not change, see{' '}
+          <Link href="/mpesa/daraja-3">Daraja 3.0</Link>.
+        </p>
       </section>
 
       <CodeTable codes={ALL_CODES} />
@@ -88,9 +104,10 @@ export default function ResultCodesPage() {
         <p className="m-0">
           Every row says where its meaning is attested. Where community sources
           disagree, as they do on <code>2001</code>, the row gives both readings. Last
-          reviewed {staticPageDates.modified}.
+          reviewed {reviewedOn}.
         </p>
       </section>
-    </div>
+      </div>
+    </>
   )
 }

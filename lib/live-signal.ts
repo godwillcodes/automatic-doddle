@@ -246,7 +246,9 @@ export function startLiveSignal(): () => void {
 
   const drawField = (t: number) => {
     const mode = MODES[currentMode()] || MODES[defaultMode]
-    for (const p of Object.keys(cur) as (keyof Mode)[]) cur[p] += (mode[p] - cur[p]) * 0.06
+    // Eases between section moods; faster than the design's 0.06 so a jump
+    // into a reading section does not drag hero-strength lines over text.
+    for (const p of Object.keys(cur) as (keyof Mode)[]) cur[p] += (mode[p] - cur[p]) * 0.12
     const ks = knotState()
     conv += (ks.c - conv) * 0.12
     pstr += ((pon ? 1 : 0) - pstr) * 0.08
