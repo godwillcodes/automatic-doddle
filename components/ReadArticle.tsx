@@ -17,6 +17,8 @@ interface ReadArticleProps {
 export default function ReadArticle({ title, text }: ReadArticleProps) {
   const isSupported = useClientFeature(() => 'speechSynthesis' in window)
   const [state, setState] = useState<'idle' | 'playing' | 'paused'>('idle')
+  const [stopped, setStopped] = useState(false)
+  const playRef = useRef<HTMLButtonElement>(null)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
 
   useEffect(() => {
@@ -42,6 +44,7 @@ export default function ReadArticle({ title, text }: ReadArticleProps) {
     window.speechSynthesis.cancel()
     window.speechSynthesis.speak(utterance)
     setState('playing')
+    setStopped(false)
   }
 
   const pause = () => {
@@ -57,33 +60,42 @@ export default function ReadArticle({ title, text }: ReadArticleProps) {
   const stop = () => {
     window.speechSynthesis.cancel()
     setState('idle')
+    setStopped(true)
+    // Stop unmounts itself; hand focus back to Play rather than the page.
+    requestAnimationFrame(() => playRef.current?.focus())
   }
 
+  const label =
+    state === 'playing'
+      ? 'Playing'
+      : state === 'paused'
+        ? 'Paused'
+        : stopped
+          ? 'Stopped'
+          : 'Read by your browser'
+
   return (
-    <div className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-full border border-rule bg-paper-2 py-1.5 pl-5 pr-1.5">
-      <p className="meta">
-        Listen{' '}
-        <span className="text-faint">
-          · {state === 'playing' ? 'playing' : state === 'paused' ? 'paused' : 'read aloud by your browser'}
-        </span>
+    <div className="ar-listen">
+      <p className="ar-toc__k mono">
+        Listen <span aria-hidden="true">·</span> <span aria-live="polite">{label}</span>
       </p>
-      <div className="flex gap-1.5">
+      <div className="ar-listen__b">
         {state === 'idle' ? (
-          <button type="button" onClick={play} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
-            Play
+          <button type="button" onClick={play} className="ar-chip" ref={playRef}>
+            <span aria-hidden="true">▶</span> Play
           </button>
         ) : (
           <>
             {state === 'playing' ? (
-              <button type="button" onClick={pause} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
-                Pause
+              <button type="button" onClick={pause} className="ar-chip">
+                <span aria-hidden="true">❚❚</span> Pause
               </button>
             ) : (
-              <button type="button" onClick={resume} className="min-h-9 rounded-full border border-rule-dk bg-paper px-4 text-sm font-medium text-ink transition-colors hover:border-ink">
-                Resume
+              <button type="button" onClick={resume} className="ar-chip">
+                <span aria-hidden="true">▶</span> Resume
               </button>
             )}
-            <button type="button" onClick={stop} className="min-h-9 rounded-full px-3 text-sm font-medium text-stone transition-colors hover:text-ink">
+            <button type="button" onClick={stop} className="ar-chip ghost">
               Stop
             </button>
           </>

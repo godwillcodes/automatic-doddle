@@ -1,3 +1,4 @@
+import { PILLAR_SLUGS } from '@/lib/mpesa-pillar'
 import { education, photographs, primaryPhotograph, record, type Faq } from '@/lib/person'
 import { aboutDates, absoluteUrl, employer, homeDates, lockAndMercer, site, siteUrl } from '@/lib/site'
 
@@ -339,8 +340,12 @@ export function articleGraph(post: ArticleGraphInput) {
     personNode(false),
     websiteNode(),
     page,
+    // Same trail as the visible breadcrumb: collection posts sit under
+    // their hub, everything else under Writing.
     breadcrumbs([
-      { name: 'Writing', path: '/blog' },
+      PILLAR_SLUGS.includes(post.slug)
+        ? { name: 'M-Pesa in production', path: '/mpesa' }
+        : { name: 'Writing', path: '/blog' },
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
     {

@@ -2,12 +2,13 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import type { PostSummary } from '@/lib/sanity/types'
+import { artFor } from '@/lib/art'
+import { PILLAR_SLUGS } from '@/lib/mpesa-pillar'
 import ReadArticle from './ReadArticle'
 import ReadingProgress from './ReadingProgress'
 import ShareButtons from './ShareButtons'
 import NewsletterCTA from './NewsletterCTA'
 import TableOfContents from './article/TableOfContents'
-import { PILLAR_SLUGS } from '@/lib/mpesa-pillar'
 
 interface Heading {
   id: string
@@ -37,8 +38,10 @@ function formatDate(value: string) {
 }
 
 /**
- * Article page: reading quality first. Wide margins, one measure, mono
- * metadata, no sidebar clutter beyond the section index.
+ * Article page in the Live Signal design. The head carries the facts a
+ * reader checks first (who, when, how long, which collection); the body is
+ * one measure with the section index on a rail; the field drops to its
+ * quietest mode under the prose.
  */
 export default function BlogPostLayout({
   post,
@@ -48,104 +51,173 @@ export default function BlogPostLayout({
   readableText,
   children,
 }: BlogPostLayoutProps) {
+  const inPillar = PILLAR_SLUGS.includes(post.slug)
+  const revised = post.updatedAt && post.updatedAt !== post.publishedAt
+  // Same-day revisions read as noise in the facts strip.
+  const showRevised = revised && formatDate(post.updatedAt!) !== formatDate(post.publishedAt)
+
   return (
-    <article className="bg-paper text-ink">
+    <>
       <ReadingProgress />
 
-      <div className="co-wrap">
-        <header className="rule-b pb-[clamp(36px,5vw,56px)] pt-[clamp(28px,4vw,48px)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-[clamp(32px,5vw,56px)]">
-            <Link href="/blog" className="meta meta-ink">
-              <span aria-hidden="true">←</span> All writing
-            </Link>
-            <p className="meta">
+      <article aria-labelledby="ar-h">
+        {/* ---------- head ---------- */}
+        <header className="ar-head" data-section="writing">
+          <div className="wrap">
+            <nav aria-label="Breadcrumb" className="eyebrow mono rise ar-crumb">
+              <span className="tick" aria-hidden="true" />
+              <ol>
               {/*
-                * Posts in the M-Pesa pillar link up to their parent.
-                *
-                * Nine posts covered this subject with no hub, so they competed
-                * with each other for the same queries instead of accumulating
-                * weight together. The link makes the parent-child relationship
-                * real for a reader and legible to a crawler, and it goes in the
-                * header rather than the footer because that is where someone
-                * who landed from search decides whether this site has more.
-                */}
-              {PILLAR_SLUGS.includes(post.slug) ? (
-                <>
-                  <Link href="/mpesa" className="meta-ink">
-                    M-Pesa in production
+               * Posts in the M-Pesa pillar link up to their parent: nine posts
+               * on one subject accumulate weight through the hub instead of
+               * competing with each other, and the head is where someone who
+               * landed from search decides whether this site has more.
+               */}
+              <li>
+                {inPillar ? (
+                  <Link href="/mpesa">M-Pesa in production</Link>
+                ) : (
+                  <Link href="/blog">Writing</Link>
+                )}
+              </li>
+              <li aria-current="page">Article</li>
+              </ol>
+            </nav>
+
+            <div className="ar-top">
+              <div className="ar-top__copy">
+                <h1 className="ar-h1" id="ar-h">
+                  {/* "M-Pesa" never breaks at its hyphen. */}
+                  <span>
+                    {post.title.split(/(M-Pesa)/).map((part, i) =>
+                      part === 'M-Pesa' ? (
+                        <span key={i} className="nowrap">
+                          M-Pesa
+                        </span>
+                      ) : (
+                        part
+                      )
+                    )}
+                  </span>
+                </h1>
+                <p className="ar-lede rise">{post.excerpt}</p>
+              </div>
+              <figure className="ar-art rise d2" aria-hidden="true">
+                <canvas className="artc" data-art={artFor(post.category.title)} />
+                <span className="fig-k mono">Fig. 01</span>
+                <figcaption className="mono">
+                  <span>Illustration</span>
+                  <span>{post.category.title}</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <dl className="ar-facts">
+              <div>
+                <dt className="mono">By</dt>
+                <dd>
+                  <Link href="/about" rel="author">
+                    {post.author.name}
                   </Link>
-                  <span aria-hidden="true"> · </span>
-                </>
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">Published</dt>
+                <dd>
+                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                </dd>
+              </div>
+              {showRevised ? (
+                <div>
+                  <dt className="mono">Revised</dt>
+                  <dd>
+                    <time dateTime={post.updatedAt}>{formatDate(post.updatedAt!)}</time>
+                  </dd>
+                </div>
               ) : null}
-              {post.category.title}
-              <span aria-hidden="true"> · </span>
-              {post.readingTime} min read
-            </p>
-          </div>
-
-          <h1 className="display max-w-4xl text-[clamp(2.125rem,5vw,3.75rem)] tracking-[-0.035em]">
-            {post.title}
-          </h1>
-
-          <p className="mt-6 max-w-[60ch] text-[clamp(1.0625rem,0.6vw+0.95rem,1.25rem)] leading-[1.55] text-ink-2">
-            {post.excerpt}
-          </p>
-
-          <div className="meta mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <span className="meta-ink">{post.author.name}</span>
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            {post.updatedAt && post.updatedAt !== post.publishedAt ? (
-              <span>Revised {formatDate(post.updatedAt)}</span>
-            ) : null}
+              <div>
+                <dt className="mono">Reading time</dt>
+                <dd>{post.readingTime} min</dd>
+              </div>
+              <div>
+                <dt className="mono">Subject</dt>
+                <dd>{post.category.title}</dd>
+              </div>
+            </dl>
           </div>
         </header>
 
-        <div className="py-[clamp(40px,5vw,64px)] lg:grid lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-8">
-            {readableText ? <ReadArticle title={post.title} text={readableText} /> : null}
+        {/* ---------- body ---------- */}
+        <div className="ar-body" data-section="reading">
+          <div className="wrap ar-grid">
+            <aside className="ar-rail" aria-label="Article tools">
+              <div className="ar-rail__in">
+                <TableOfContents headings={headings} />
+                {/* Reserved, so the prose does not jump when the client-only
+                    listen control appears above it on narrow screens. */}
+                {readableText ? (
+                  <div className="ar-listen-slot">
+                    <ReadArticle title={post.title} text={readableText} />
+                  </div>
+                ) : null}
+              </div>
+            </aside>
 
-            <div className="article-prose max-w-none">{children}</div>
+            <div className="ar-main">
+              <TableOfContents headings={headings} variant="compact" />
+              <div className="article-prose">{children}</div>
 
-            <div className="rule-t mt-14 pt-8">
-              <ShareButtons title={post.title} url={url} description={post.excerpt} />
+              <div className="ar-end">
+                <p className="ar-end__k mono" aria-hidden="true">
+                  <i className="live-dot" /> End of article
+                </p>
+                <ShareButtons title={post.title} url={url} description={post.excerpt} />
+              </div>
+
+              <NewsletterCTA />
             </div>
-
-            <NewsletterCTA />
           </div>
-
-          <aside className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-24 space-y-10">
-              <TableOfContents headings={headings} />
-              <ShareButtons title={post.title} url={url} description={post.excerpt} compact />
-            </div>
-          </aside>
         </div>
-      </div>
+      </article>
 
-      {relatedPosts.length > 0 && (
-        <div className="border-t border-rule bg-paper-2">
-          <div className="co-wrap py-[clamp(56px,7vw,96px)]">
-            <h2 className="display mb-8 text-[clamp(1.5rem,2.6vw,2rem)] tracking-[-0.03em]">
-              Related
-            </h2>
-            <div className="grid gap-x-10 sm:grid-cols-2">
+      {/* ---------- next ---------- */}
+      {relatedPosts.length > 0 ? (
+        <section className="sec ar-next" data-section="writing" aria-labelledby="next-h">
+          <div className="wrap">
+            <p className="cta__k mono">
+              <b>Next</b> From the archive
+            </p>
+            <h2 id="next-h">Related</h2>
+            <div className="own__rows ar-rows">
               {relatedPosts.map((related) => (
-                <Link
-                  key={related.slug}
-                  href={`/blog/${related.slug}`}
-                  className="group border-t border-rule-dk pb-8 pt-6"
-                >
-                  <p className="meta">{related.category.title}</p>
-                  <h3 className="mt-3 text-[clamp(1.1875rem,1.6vw,1.375rem)] leading-snug tracking-[-0.02em] decoration-1 underline-offset-4 group-hover:underline">
-                    {related.title}
-                  </h3>
-                  <p className="prose-body mt-3 text-[0.9375rem]">{related.excerpt}</p>
-                </Link>
+                <article key={related.slug} className="row">
+                  <p className="pmeta mono">
+                    <span className="cat">{related.category.title}</span>
+                    <span>{related.readingTime} min read</span>
+                  </p>
+                  <div>
+                    <h3>
+                      <Link href={`/blog/${related.slug}`}>{related.title}</Link>
+                    </h3>
+                    <p>{related.excerpt}</p>
+                  </div>
+                  <span className="go" aria-hidden="true">
+                    →
+                  </span>
+                </article>
               ))}
             </div>
+            <p className="ar-next__all">
+              <Link className="b b--g" href="/blog">
+                All writing{' '}
+                <span className="arr" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </p>
           </div>
-        </div>
-      )}
-    </article>
+        </section>
+      ) : null}
+    </>
   )
 }

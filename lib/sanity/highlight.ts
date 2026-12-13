@@ -10,7 +10,10 @@ import type { ArticleBlock, CodeBlockValue } from './types'
  * near-black background. Shiki now owns both foreground and background, so the
  * two can no longer drift apart.
  */
-const THEME = 'github-dark-dimmed'
+// One theme per site theme, emitted as CSS variables (defaultColor: false)
+// and chosen by html[data-theme] in app/signal.css. Both keep comments above
+// 4.5:1, which github-dark-dimmed did not.
+const THEMES = { light: 'github-light', dark: 'github-dark' } as const
 
 const LANGUAGES = [
   'typescript',
@@ -50,7 +53,7 @@ let highlighterPromise: Promise<Highlighter> | null = null
 function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: [THEME],
+      themes: [THEMES.light, THEMES.dark],
       langs: [...LANGUAGES],
     })
   }
@@ -85,7 +88,8 @@ export async function highlightCodeBlocks(
       block._key,
       highlighter.codeToHtml(block.code, {
         lang: normalizeLanguage(block.language),
-        theme: THEME,
+        themes: THEMES,
+        defaultColor: false,
       }),
     ])
   )

@@ -14,28 +14,55 @@ export const metadata: Metadata = {
   robots: null,
 }
 
+const ROUTES = [
+  { href: '/', k: '01', label: 'Homepage', note: 'What I build and run' },
+  { href: '/blog', k: '02', label: 'Writing', note: 'Field notes, newest first' },
+  { href: '/mpesa', k: '03', label: 'M-Pesa in production', note: 'The Daraja collection' },
+  { href: '/contact', k: '04', label: 'Contact', note: 'Tell me which link broke' },
+]
+
 export default function NotFound() {
   return (
-    <div className="co-wrap flex min-h-[70vh] flex-col justify-center py-[clamp(64px,10vw,128px)]">
-      <p className="meta">
-        <span className="meta-accent">404</span>
-        <span aria-hidden="true">{'  —  '}</span>
-        Not in the record
-      </p>
-      <h1 className="display mt-5 max-w-3xl text-[clamp(2.75rem,7vw,5.5rem)] tracking-[-0.045em]">
-        That page doesn’t exist.
-      </h1>
-      <p className="prose-body mt-6">
-        The link may be out of date, or the page may have moved.
-      </p>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/" className="co-btn primary">
-          Go to the homepage
-        </Link>
-        <Link href="/blog" className="co-btn">
-          Read the writing <span className="arw" aria-hidden="true">→</span>
-        </Link>
+    <section className="nf" data-section="hero" aria-labelledby="nf-h">
+      <div className="wrap">
+        <p className="eyebrow mono rise">
+          <span className="tick" aria-hidden="true" />
+          <b>404</b>
+          <span aria-hidden="true">·</span>
+          <span>Signal lost</span>
+        </p>
+        <div className="nf__grid">
+          <div className="nf__copy">
+            <h1 className="nf-h1" id="nf-h">
+              <span>Not in</span> <span>the record.</span>
+            </h1>
+            <p className="nf__lede rise d1">
+              The link may be out of date, or the page may have moved. One of these will get you
+              back on the line.
+            </p>
+          </div>
+          <p className="nf__code mono" aria-hidden="true">
+            404
+          </p>
+        </div>
+        <div className="knot" id="knot-cta" aria-hidden="true" />
+        <nav aria-label="Where to go instead">
+          <ul className="nf__routes">
+            {ROUTES.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href}>
+                  <span className="mono" aria-hidden="true">
+                    {r.k}
+                  </span>
+                  <strong>{r.label}</strong>
+                  <span className="nf__note">{r.note}</span>
+                  <i aria-hidden="true">→</i>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-    </div>
+    </section>
   )
 }

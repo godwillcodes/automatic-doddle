@@ -128,11 +128,13 @@ function buildComponents(highlighted: Record<string, string>): PortableTextCompo
           <figure className="group relative my-9 overflow-hidden rounded-[8px] grayscale">
             {/* Monochrome like the rest of the site: the filter drops the
                 theme's hues and keeps its contrast steps between tokens. */}
-            <figcaption className="flex items-center justify-between bg-[#22272e] px-4 py-2.5">
-              <span className="font-mono text-xs text-white/60">
+            <figcaption className="code-cap flex items-center justify-between gap-3 px-4 py-2.5">
+              <span className="min-w-0 truncate font-mono text-xs">
                 {value.filename || languageLabel(value.language)}
               </span>
-              <CopyCodeButton code={value.code} />
+              <span className="shrink-0">
+                <CopyCodeButton code={value.code} />
+              </span>
             </figcaption>
             {/* Shiki emits its own <pre> carrying both the theme background and
                 token colours, so nothing here may override them. */}

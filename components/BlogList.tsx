@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { artFor } from '@/lib/art'
+
 import { PILLAR_SLUGS, PILLAR_STAGES } from '@/lib/mpesa-pillar'
 import { notes } from '@/lib/person'
 import type { PostSummary } from '@/lib/sanity/types'
@@ -17,13 +19,6 @@ function formatDate(value: string) {
 const yearOf = (value: string) =>
   new Date(value).toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Africa/Nairobi' })
 
-/** Which card illustration suits a subject. Illustration only, never data. */
-function artFor(category: string) {
-  if (/money|payment/i.test(category)) return 'pulse'
-  if (/trust/i.test(category)) return 'ring'
-  if (/product/i.test(category)) return 'broadcast'
-  return 'sparse'
-}
 
 const two = (n: number) => String(n).padStart(2, '0')
 

@@ -50,7 +50,7 @@ export async function generateMetadata({
     title: post.metaTitle || post.title,
     description: metaDescription(post),
     keywords: post.keywords,
-    authors: [{ name: post.author.name, url: site.url }],
+    authors: [{ name: post.author.name, url: absoluteUrl('/about') }],
     category: post.category.title,
     alternates: { canonical: url },
     robots: post.noIndex ? { index: false, follow: true } : undefined,

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { useClientFeature } from '@/lib/use-client-feature'
 
@@ -13,6 +13,10 @@ interface ShareButtonsProps {
 
 export default function ShareButtons({ title, url, description, compact }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current)
+  }, [])
   // navigator doesn't exist on the server, so reading it during render would
   // guarantee a hydration mismatch React will not patch up.
   const canNativeShare = useClientFeature(() => 'share' in navigator)
@@ -23,7 +27,7 @@ export default function ShareButtons({ title, url, description, compact }: Share
   const links = [
     {
       label: 'X',
-      href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
     },
     {
       label: 'LinkedIn',
@@ -39,39 +43,38 @@ export default function ShareButtons({ title, url, description, compact }: Share
     try {
       await navigator.clipboard.writeText(url)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      if (timer.current) clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 2000)
     } catch {
       // Clipboard unavailable outside secure contexts; the URL bar still works.
     }
   }
 
   return (
-    <div className={compact ? '' : 'flex flex-wrap items-baseline gap-x-8 gap-y-3'}>
-      <p className="meta">{compact ? 'Share' : 'Share this article'}</p>
-      <ul className={`flex gap-6 ${compact ? 'mt-3 flex-wrap' : 'flex-wrap'}`}>
+    <div className={compact ? 'ar-share compact' : 'ar-share'}>
+      <p className="ar-toc__k mono">{compact ? 'Share' : 'Share this article'}</p>
+      <ul>
         {links.map((link) => (
           <li key={link.label}>
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="meta meta-ink"
-            >
-              {link.label}
-            </a>
+            {link.href.startsWith('mailto:') ? (
+              <a href={link.href} className="ar-chip">
+                {link.label}
+              </a>
+            ) : (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className="ar-chip">
+                {link.label}
+                <span className="vh"> (opens in a new tab)</span>
+              </a>
+            )}
           </li>
         ))}
         <li>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="meta meta-ink"
-          >
+          <button type="button" onClick={handleCopy} className="ar-chip">
             {copied ? 'Copied ✓' : 'Copy link'}
           </button>
         </li>
         {canNativeShare ? (
-          <li className="sm:hidden">
+          <li className="ar-share__native">
             <button
               type="button"
               onClick={() => {
@@ -79,13 +82,16 @@ export default function ShareButtons({ title, url, description, compact }: Share
                   // The user dismissed the share sheet. Not an error.
                 })
               }}
-              className="meta meta-ink"
+              className="ar-chip"
             >
               Share…
             </button>
           </li>
         ) : null}
       </ul>
+      <span className="vh" role="status">
+        {copied ? 'Link copied' : ''}
+      </span>
     </div>
   )
 }
