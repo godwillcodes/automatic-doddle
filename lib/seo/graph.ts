@@ -423,10 +423,13 @@ export function aboutGraph(title: string, description: string) {
 
 export function contactGraph(title: string, description: string) {
   return graph([
-    personNode(false),
+    // The address is printed on this page, so the Person here carries it.
+    { ...personNode(false), email: `mailto:${site.author.email}` },
     websiteNode(),
     pageNode('ContactPage', '/contact', title, description, {
       mainEntity: personRef,
+      about: personRef,
+      breadcrumb: { '@id': `${absoluteUrl('/contact')}#breadcrumb` },
     }),
     breadcrumbs([{ name: 'Contact', path: '/contact' }]),
   ])

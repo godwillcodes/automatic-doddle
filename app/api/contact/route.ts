@@ -44,6 +44,8 @@ export async function POST(request: Request) {
 
   // Silently accept honeypot hits so the bot doesn't learn it was caught.
   if (payload.company) {
+    // Logged so a false positive (an autofilled hidden field) is visible.
+    console.warn('[contact] honeypot hit')
     return NextResponse.json({ ok: true })
   }
 
@@ -68,6 +70,14 @@ export async function POST(request: Request) {
   }
   if (form === 'cv' && !name) {
     return NextResponse.json({ error: 'Your name is required.' }, { status: 400 })
+  }
+
+  // Same limits as the form's maxLength attributes.
+  if (name.length > 200 || email.length > 254 || message.length > 5000) {
+    return NextResponse.json(
+      { error: 'That is longer than the form allows. Email me instead.' },
+      { status: 400 }
+    )
   }
 
   const submittedAt = new Date().toISOString()

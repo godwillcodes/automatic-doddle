@@ -180,14 +180,14 @@ export const notes: Note[] = [
 ]
 
 export const profiles = [
-  { label: 'Lock & Mercer', href: lockAndMercer.teamProfile, me: true },
-  { label: 'GitHub', href: 'https://github.com/godwillcodes', me: false },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/godwillcodes/', me: false },
-  { label: 'Medium', href: 'https://iamgodwillb.medium.com/', me: false },
-  { label: 'DEV', href: 'https://dev.to/realgodwillbarasa', me: false },
+  { label: 'Lock & Mercer', href: lockAndMercer.teamProfile },
+  { label: 'GitHub', href: 'https://github.com/godwillcodes' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/godwillcodes/' },
+  { label: 'Medium', href: 'https://iamgodwillb.medium.com/' },
+  { label: 'DEV', href: 'https://dev.to/realgodwillbarasa' },
   // Both confirmed by the person on 10 Sept 2026; already in the schema sameAs.
-  { label: 'Instagram', href: 'https://www.instagram.com/realgodwillbarasa/', me: false },
-  { label: 'YouTube', href: 'https://www.youtube.com/@realgodwillbarasa', me: false },
+  { label: 'Instagram', href: 'https://www.instagram.com/realgodwillbarasa/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@realgodwillbarasa' },
 ] as const
 
 export interface Faq {

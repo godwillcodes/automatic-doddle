@@ -913,3 +913,99 @@ html:not(.js) .ctl .btn-i:not(.menu-b){display:none}
     .co-codecount { font-size: 10px !important; }
   }
 }
+
+/* ============================== CONTACT ============================== */
+@layer components {
+  .ct-hero { padding: clamp(28px, 5vw, 64px) 0 0; }
+  .ct-h1 { font-weight: 700; font-size: clamp(64px, 11.5vw, 190px); line-height: 0.84; letter-spacing: -0.06em; margin: 22px 0 0; }
+  .ct-h1 span { display: inline-block; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .ct-h1 span + span { color: var(--signal-text); }
+  .ct-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; align-items: end; }
+  .ct-knot { margin: clamp(8px, 1.4vw, 20px) 0 clamp(16px, 2.4vw, 36px); }
+  .ct-main { grid-column: 1 / span 8; min-width: 0; container-type: inline-size; }
+  .ct-lede { max-width: 30em; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.4; letter-spacing: -0.012em; }
+  .ct-mail { margin-top: clamp(28px, 3.4vw, 48px); }
+  .ct-big { display: inline-block; position: relative; padding-bottom: 12px; font-size: min(84px, 8.2cqi); font-weight: 600; letter-spacing: -0.045em; line-height: 1; text-decoration: none; }
+  .ct-big::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--signal); transform-origin: right; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+  .ct-big:hover { color: var(--signal-text); }
+  .ct-big:hover::after { transform: scaleX(0.15); }
+  .ct-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; }
+  .ct-mail .ct-big { flex: 0 0 auto; max-width: 100%; }
+  .ct-copy { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  .ct-copy__l { display: grid; }
+  .ct-copy__l > span { grid-area: 1 / 1; transition: opacity 0.2s; }
+  .ct-copy__l > [aria-hidden="true"] { opacity: 0; }
+  .ct-copy__note { color: var(--signal-text); font-size: 11px; }
+  .ct-sheet { grid-column: 9 / span 4; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); padding: 16px 18px 6px; }
+  .ct-sheet .chan { margin-bottom: 4px; font-size: inherit; font-weight: 400; }
+  .ct-id a { display: inline-block; padding-block: 3px; }
+  .ct-id > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .ct-id > div:last-child { border-bottom: 0; }
+  .ct-id dt { color: var(--muted); font-size: 11px; }
+  .ct-id dd { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+  .ct-id a { color: var(--ink); text-decoration-color: var(--signal); }
+  .ct-id a:hover { color: var(--signal-text); }
+
+  .ct-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--rule-strong); padding-top: clamp(24px, 3vw, 40px); }
+  .ct-split__head { grid-column: 1 / span 4; }
+  .ct-split__head h2 { font-size: clamp(40px, 5vw, 76px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 700; margin: 16px 0 14px; }
+  .ct-split__head .muted { max-width: 22em; }
+  .ct-split > :last-child { grid-column: 5 / span 8; }
+  .ct-else { padding-bottom: clamp(48px, 6vw, 96px); }
+
+  /* Opaque so field lines never run through what someone is typing. */
+  .ct-form { display: grid; gap: 0; background: var(--bg); box-shadow: 0 0 0 12px var(--bg); }
+  .ct-req { color: var(--muted); font-size: 11px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); }
+  .ct-field { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule-strong); transition: border-color 0.25s, box-shadow 0.25s; }
+  .ct-field:focus-within { border-bottom-color: var(--signal); box-shadow: inset 0 -2px 0 var(--signal); }
+  .ct-field:has(:user-invalid) { border-bottom-color: var(--alert); }
+  .ct-field:has(:user-invalid) label, .ct-field:has(:user-invalid) label b { color: var(--alert); }
+  .ct-field label { color: var(--muted); font-size: 11px; }
+  .ct-field label b { color: var(--signal-text); font-weight: 500; margin-right: 8px; }
+  .ct-field input, .ct-field textarea { width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.015em; outline: none; }
+  .ct-field textarea { resize: vertical; line-height: 1.4; }
+  .ct-field input::placeholder, .ct-field textarea::placeholder { color: var(--muted); opacity: 1; }
+  .ct-field :focus-visible { outline: none; }
+  .ct-field:focus-within label { color: var(--ink); }
+  .ct-form[aria-busy="true"] .ct-field input, .ct-form[aria-busy="true"] .ct-field textarea { opacity: 0.6; }
+  .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding-top: 24px; }
+  .ct-actions button { cursor: pointer; border: 0; font: inherit; font-weight: 600; }
+  .ct-actions button[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+  .ct-error { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--alert); color: var(--alert); font-size: 16px; }
+  .ct-error:focus { outline: none; }
+  .ct-error:focus-visible { outline: 2px solid var(--alert); outline-offset: 3px; }
+  .ct-error a { color: inherit; }
+  .ct-sent { border: 1px solid var(--rule-strong); border-left: 3px solid var(--signal); border-radius: var(--radius); background: var(--surface); padding: 16px 20px 22px; }
+  .ct-sent strong { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  .ct-again { margin-top: 18px; cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  .ct-sent__t { font-size: clamp(28px, 3vw, 44px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 18px 0 10px; }
+  .ct-else .ab-profiles { margin: 0; }
+  .ct-sent:focus { outline: none; }
+  .ct-sent:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  /* Without JS the form and the copy button would do nothing (or worse,
+     put the message in a URL); point at the address instead. */
+  .ct-nojs { display: none; margin-top: 10px; }
+  .ct-nojs a { color: var(--ink); text-decoration-color: var(--signal); }
+  html:not(.js) .ct-nojs { display: block; }
+  html:not(.js) .ct-form, html:not(.js) .ct-copy { display: none; }
+
+  @media (max-width: 1100px) {
+    .ct-main { grid-column: 1 / span 7; }
+    .ct-sheet { grid-column: 8 / span 5; }
+  }
+  @media (max-width: 900px) {
+    .ct-main, .ct-sheet, .ct-split__head, .ct-split > :last-child { grid-column: 1 / -1; }
+    .ct-sheet { margin-top: 12px; }
+  }
+  @media (max-width: 640px) {
+    .ct-h1 { font-size: clamp(56px, 18vw, 88px); }
+    .ct-field { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+    .ct-id > div { grid-template-columns: 7.5em minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .ct-h1 span { animation: resolve 1.25s cubic-bezier(.2,.7,.2,1) both; }
+    .js .ct-h1 span + span { animation-delay: 0.18s; }
+  }
+  .paused .ct-h1 span { animation: none !important; }
+}
+
