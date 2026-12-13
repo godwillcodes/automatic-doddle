@@ -185,6 +185,9 @@ export const profiles = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/godwillcodes/', me: false },
   { label: 'Medium', href: 'https://iamgodwillb.medium.com/', me: false },
   { label: 'DEV', href: 'https://dev.to/realgodwillbarasa', me: false },
+  // Both confirmed by the person on 10 Sept 2026; already in the schema sameAs.
+  { label: 'Instagram', href: 'https://www.instagram.com/realgodwillbarasa/', me: false },
+  { label: 'YouTube', href: 'https://www.youtube.com/@realgodwillbarasa', me: false },
 ] as const
 
 export interface Faq {

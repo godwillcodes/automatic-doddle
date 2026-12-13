@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
+import ParagraphIndex from '@/components/ParagraphIndex'
 import StructuredData from '@/components/StructuredData'
 import {
   beginnings,
@@ -13,7 +14,7 @@ import {
   record,
 } from '@/lib/person'
 import { aboutGraph } from '@/lib/seo/graph'
-import { absoluteUrl, employer, lockAndMercer, site } from '@/lib/site'
+import { aboutDates, absoluteUrl, employer, lockAndMercer, site } from '@/lib/site'
 
 /**
  * The canonical biography.
@@ -39,7 +40,7 @@ import { absoluteUrl, employer, lockAndMercer, site } from '@/lib/site'
 // what he builds, and that the record is dated — the five things a searcher
 // verifying him needs to see in the result itself.
 const DESCRIPTION =
-  'Godwill Barasa, senior software engineer in Nairobi, Kenya. He builds and operates SpaceYako, Business Report, Khendo FM and COFEK. His dated record since 2018.'
+  'Godwill Barasa, senior software engineer in Nairobi: Senior Engineer at Piedmont Global since 2025, founder of Lock & Mercer, BBIT from JKUAT (2022).'
 
 /*
  * The one title on the site that is not run through the layout template.
@@ -81,59 +82,181 @@ export const metadata: Metadata = {
  * of the areas is "Trust and verification systems", so without it the sentence
  * ends "technical SEO and trust and verification systems".
  */
+function formatDay(value: string) {
+  return new Date(value).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Africa/Nairobi',
+  })
+}
+
 function sentenceList(items: readonly string[]): string {
   const lowered = items.map((a) => `${a.charAt(0).toLowerCase()}${a.slice(1)}`)
   if (lowered.length < 2) return lowered.join('')
   return `${lowered.slice(0, -1).join(', ')}, and ${lowered[lowered.length - 1]}`
 }
 
+/** One rail entry per biography paragraph, in order. */
+const PARAGRAPHS = [
+  { id: 'p-1', label: 'Now' },
+  { id: 'p-2', label: 'Four platforms' },
+  { id: 'p-3', label: 'Running them' },
+  { id: 'p-4', label: 'Areas' },
+  { id: 'p-5', label: 'Writing' },
+  { id: 'p-6', label: 'Beginnings and degree' },
+  { id: 'p-7', label: 'Team lead, 2023' },
+  { id: 'p-8', label: 'Earlier work and stack' },
+]
+
 export default function AboutPage() {
+  const current = record[0]
+  const first = record[record.length - 1]
+  const led = record.find((r) => r.role.startsWith('Team Lead'))
+
   return (
-    <div className="bg-paper">
+    <>
       <StructuredData graph={aboutGraph(`About ${site.name}`, DESCRIPTION)} />
 
-      {/* div, not main: app/layout.tsx already renders
-          <main id="main-content">, and a nested second one is invalid HTML
-          and gives assistive tech two role=main landmarks. */}
-      <div className="co-wrap">
-        {/* ---------- the statement ---------- */}
-        <header className="co-about-head">
-          <div>
-            <p className="meta">
-              <span className="meta-accent">About</span>
-            </p>
-            <h1 className="display mt-5 text-[clamp(2.75rem,7vw,5.5rem)] tracking-[-0.045em] leading-[0.95]">
-              {identity.name}
-            </h1>
-            <p className="co-about-title mt-5">
-              {site.author.jobTitle} · Nairobi, Kenya
-            </p>
+      {/* ---------- the statement ---------- */}
+      <section className="hero ab-hero" data-section="hero" aria-labelledby="about-h">
+        <div className="wrap">
+          <div className="hero__grid">
+            <div className="hero__copy">
+              <p className="eyebrow mono rise">
+                <span className="tick" aria-hidden="true" />
+                <b>About</b>
+                <span aria-hidden="true">·</span>
+                <span>Biography and dated record</span>
+              </p>
+              {/* The space between the spans is load-bearing: without it the
+                  H1's text reads "GodwillBarasa". */}
+              <h1 className="h1" id="about-h">
+                <span>Godwill</span> <span>Barasa</span>
+              </h1>
+              <p className="hero-display">
+                {site.author.jobTitle} in <em>Nairobi, Kenya.</em>
+              </p>
+            </div>
+            <div className="hero__art rise d1">
+              <figure className="portrait">
+                <Image
+                  src={primaryPhotograph.src}
+                  alt={primaryPhotograph.alt}
+                  fill
+                  sizes="(min-width: 901px) 32vw, (min-width: 641px) 50vw, 100vw"
+                  preload
+                  fetchPriority="high"
+                />
+                <canvas className="artc" data-art="scan" aria-hidden="true" />
+                <span className="fig-k mono" aria-hidden="true">
+                  Fig. 01
+                </span>
+                <figcaption className="mono">
+                  <span>{primaryPhotograph.caption}</span>
+                  <span>Portrait</span>
+                </figcaption>
+                <span className="corner tl" aria-hidden="true" />
+                <span className="corner br" aria-hidden="true" />
+              </figure>
+              <p className="illus-note mono">Illustration · scan lines, not data</p>
+            </div>
           </div>
 
-          <figure className="co-about-portrait">
-            <Image
-              src={primaryPhotograph.src}
-              alt={primaryPhotograph.alt}
-              width={640}
-              height={640}
-              sizes="320px"
-              priority
-            />
-            <figcaption className="meta meta-faint">{primaryPhotograph.caption}</figcaption>
-          </figure>
-        </header>
-
-        {/* ---------- the biography ---------- */}
-        <section className="co-about-body" aria-labelledby="bio-h">
-          <h2 id="bio-h" className="co-about-label">
-            Biography
+          {/*
+           * The identity sheet: the facts a verification search asks for,
+           * stated once, plainly, above the fold. Roles, years, the employer
+           * and the degree are read from lib/site.ts and lib/person.ts; the
+           * city and the studio match the summary and FAQs there.
+           */}
+          <h2 className="vh" id="glance-h">
+            At a glance
           </h2>
-          <div className="prose-body co-about-prose">
+          <div className="ab-sheet rise d3">
+          <p className="chan mono" aria-hidden="true">
+            <b>Identity sheet</b>
+            <span>Updated {formatDay(aboutDates.modified)} · source: the dated record</span>
+          </p>
+          <dl className="ab-id">
+            <div>
+              <dt className="mono">Stack</dt>
+              <dd>
+                {identity.stack.slice(0, 3).join(' · ')}{' '}
+                <small>{identity.stack.slice(3).join(' · ')}</small>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Based</dt>
+              <dd>
+                Nairobi, Kenya <small>EAT · UTC+3</small>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Now</dt>
+              <dd>
+                <span className="live-dot" aria-hidden="true" />
+                {current.role} at {current.org}
+                {current.start ? <small>since {current.start} · remote</small> : null}
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Founded</dt>
+              <dd>
+                Lock&nbsp;&amp;&nbsp;Mercer <small>venture studio, Nairobi</small>
+              </dd>
+            </div>
+            {led ? (
+              <div>
+                <dt className="mono">Led</dt>
+                <dd>
+                  {led.role}, {led.org} <small>{led.years}</small>
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="mono">Education</dt>
+              <dd>
+                <abbr title={education.degree}>{education.degreeShort}</abbr>,{' '}
+                <abbr title={education.institution}>{education.institutionShort}</abbr>{' '}
+                <small>{education.year}</small>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">First engineering role</dt>
+              <dd>
+                {first.role}, {first.org} <small>{first.years}</small>
+              </dd>
+            </div>
+            <div>
+              <dt className="mono">Publishes as</dt>
+              <dd>
+                {site.author.alternateName[0]} <small>GitHub · LinkedIn</small>
+              </dd>
+            </div>
+          </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- the biography ---------- */}
+      <section className="sec" id="biography" data-section="reading" aria-labelledby="bio-h">
+        <div className="wrap ab-bio">
+          <div className="ab-bio__side">
+            <p className="sh__k mono">
+              <b>01</b> Biography
+            </p>
+            <h2 id="bio-h">Biography</h2>
+            <p className="muted">
+              Names, roles and years match the dated record below.
+            </p>
+            <ParagraphIndex items={PARAGRAPHS} />
+          </div>
+          <div className="ab-prose">
             {/* The first paragraph is written to be quoted on its own: name,
                 title, city, employer with year, what he founded, what he
                 built. An AI answering "who is Godwill Barasa" should need
                 nothing past the first full stop of the second sentence. */}
-            <p>
+            <p id="p-1">
               Godwill Barasa is a {site.author.jobTitle.toLowerCase()} based in
               Nairobi, Kenya. Since 2025 he has been {record[0].role} at{' '}
               <a href={employer.url} rel="noopener" target="_blank">
@@ -148,7 +271,7 @@ export default function AboutPage() {
               operates web platforms for Kenyan audiences, and most of this site is
               about the operating.
             </p>
-            <p>
+            <p id="p-2">
               Four platforms carry his work. {platforms[0].name} is a property platform
               for Kenya, owned and operated by the studio, where agent standing is
               computed from the expiry date on a practising certificate so a badge
@@ -160,7 +283,7 @@ export default function AboutPage() {
               broadcast itself. {platforms[3].name}, the Consumers Federation of Kenya,
               was rebuilt to load well on the connections its readers have.
             </p>
-            <p>
+            <p id="p-3">
               Running these platforms has shaped how he builds them. On SpaceYako no
               money moves between users, so there is no escrow and no deposit dispute
               to handle. On Business Report the migration counted as finished only when
@@ -169,16 +292,16 @@ export default function AboutPage() {
               outside while mail stayed up. Certificate issuance is now part of the
               cutover itself.
             </p>
-            <p>
+            <p id="p-4">
               {/* Only the first letter is lowered. A blanket toLowerCase turned
                   "newsroom CMS" into "newsroom cms" and "Technical SEO" into
                   "technical seo", which is the kind of detail this page exists
                   to get right. */}
               The work covers {sentenceList(identity.areas)}.
             </p>
-            <p>
+            <p id="p-5">
               He writes about the engineering underneath, mostly{' '}
-              <Link href="/blog/mpesa-daraja-api-nextjs">
+              <Link href="/mpesa">
                 M-Pesa and Safaricom&rsquo;s Daraja API
               </Link>
               , because in Kenya the payment rail is where platforms break. Those pieces
@@ -189,7 +312,7 @@ export default function AboutPage() {
               </a>
               .
             </p>
-            <p>
+            <p id="p-6">
               The work started before the record does. He began as a domain
               reseller, and built websites for{' '}
               {beginnings.earlySites.slice(0, -1).join(', ')}, and{' '}
@@ -202,7 +325,7 @@ export default function AboutPage() {
               </a>{' '}
               ({education.institutionShort}), completed in {education.year}.
             </p>
-            <p>
+            <p id="p-7">
               In 2023 his role at Belva Digital in Nairobi grew from fullstack
               engineering into technical leadership. As Team Lead he was responsible
               for a team of four software engineers while still building and shipping
@@ -211,72 +334,127 @@ export default function AboutPage() {
               carried projects from requirements through delivery. He led the team
               until he left for Ogilvy in 2024.
             </p>
-            <p>
+            <p id="p-8">
               His earlier work was at Ogilvy, Belva Digital, Legibra and
               Procter&nbsp;&amp;&nbsp;Gamble, set out with dates below. He works in{' '}
               {[...identity.stack.slice(0, -1)].join(', ')} and{' '}
               {identity.stack[identity.stack.length - 1]}.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ---------- the dated record ---------- */}
-        <section className="co-about-record" aria-labelledby="rec-h">
-          <div className="co-sec-head">
-            <h2 id="rec-h">The record</h2>
-            <p className="co-sec-note">
-              Confirmed row by row. Dates are years, which is the precision the record
-              establishes.
-            </p>
-          </div>
-
-          <div className="co-ledger">
-            {record.map((row) => (
-              <div key={`${row.org}-${row.years}`} className={`co-row${row.current ? ' now' : ''}`}>
-                <span className="yr meta">{row.years}</span>
-                <span className="org">{row.org}</span>
-                <span className="role">{row.role}</span>
-                <span className="loc meta">{row.location}</span>
+      {/* ---------- the dated record ---------- */}
+      <section className="sec" id="record" data-section="record" aria-labelledby="record-h">
+        <div className="wrap">
+          <div className="rec">
+            <div className="rec__side">
+              <p className="sh__k mono">
+                <b>02</b> Record
+              </p>
+              <h2 id="record-h">The record</h2>
+              <p className="rec__i">
+                Confirmed row by row. Dates are years, which is the precision the record
+                establishes.
+              </p>
+              <div className="rec__trace rv" aria-hidden="true">
+                <svg viewBox="0 0 400 240" preserveAspectRatio="none">
+                  <path
+                    className="tr-grid"
+                    d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    className="tr-path"
+                    id="trace"
+                    d="M0 214H40V186H90V150H150V150H190V122H250V92H310V58H350V40H400"
+                    vectorEffect="non-scaling-stroke"
+                    pathLength={1}
+                  />
+                </svg>
+                <span className="mono">Illustration · not to scale</span>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------- elsewhere ---------- */}
-        <section className="co-about-links" aria-labelledby="el-h">
-          <div className="co-about-aside">
-            <h2 id="el-h" className="co-about-label">
-              Elsewhere
-            </h2>
-            <p className="co-sec-note">
-              The same person on other sites. These are the profiles named in this
-              site&rsquo;s structured data.
-            </p>
-          </div>
-          <div>
-            <ul className="co-about-profiles">
-              {profiles.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} rel="me noopener" target="_blank">
-                    <span>{p.label}</span>
-                    <span className="co-handle">
-                      {p.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                    </span>
-                    <span className="arw up" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
+            </div>
+            <ol className="timeline">
+              {record.map((row) => (
+                <li key={`${row.org}-${row.years}`} className={`${row.current ? 'cur ' : ''}rv`}>
+                  <span className="when">{row.years}</span>{' '}
+                  <span className="dot" aria-hidden="true" />
+                  <span className="org">{row.org}</span>{' '}
+                  <span className="role">{row.role}</span>{' '}
+                  <span className="where">{row.location}</span>
                 </li>
               ))}
-            </ul>
-            <p className="mt-10">
-              <Link className="co-btn primary" href="/contact">
-                Get in touch <span className="arw" aria-hidden="true">→</span>
-              </Link>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- elsewhere ---------- */}
+      <section className="sec" id="elsewhere" data-section="elsewhere" aria-labelledby="el-h">
+        <div className="wrap">
+          <div className="sh sh--band">
+            <p className="sh__k mono">
+              <b>03</b> Elsewhere
+            </p>
+            <h2 id="el-h">The same person, elsewhere</h2>
+            <p className="sh__i">
+              Profiles on other sites, all of them his. Each is also named in this site&rsquo;s
+              structured data.
             </p>
           </div>
-        </section>
-      </div>
-    </div>
+          <ul className="ab-profiles">
+            {profiles.map((p, i) => (
+              <li key={p.href} className="rv">
+                <a href={p.href} rel="me noopener" target="_blank">
+                  <span className="mono" aria-hidden="true">
+                    P.{String(i + 1).padStart(2, '0')}
+                  </span>
+                  <strong>{p.label}</strong>
+                  <span className="ab-profiles__url mono">
+                    {p.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </span>
+                  <i aria-hidden="true">↗</i>
+                  <span className="vh"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- contact ---------- */}
+      <section className="sec cta" data-section="contact" aria-labelledby="about-cta-h">
+        <div className="wrap">
+          <p className="cta__k mono">
+            <b>04</b> Contact
+          </p>
+          <h2 id="about-cta-h">
+            Something to check, or <em>something to build?</em>
+          </h2>
+          <div className="knot" id="knot-cta" aria-hidden="true" />
+          <div className="cta__row">
+            <p>
+              Email goes straight to him. For work with the studio, start at{' '}
+              <a href={lockAndMercer.url} rel="noopener" target="_blank">
+                Lock&nbsp;&amp;&nbsp;Mercer
+              </a>
+              .
+            </p>
+            <div className="mail">
+              <a className="big" href={`mailto:${site.author.email}`}>
+                {site.author.email}
+              </a>
+              <Link className="b b--g" href="/contact">
+                Contact page{' '}
+                <span className="arr" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

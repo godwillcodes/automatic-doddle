@@ -405,6 +405,7 @@ export function articleGraph(post: ArticleGraphInput) {
  */
 export function aboutGraph(title: string, description: string) {
   const page = pageNode('ProfilePage', '/about', title, description, {
+    breadcrumb: { '@id': `${absoluteUrl('/about')}#breadcrumb` },
     mainEntity: personRef,
     primaryImageOfPage: { '@id': `${siteUrl}/#primaryimage` },
     dateCreated: aboutDates.created,

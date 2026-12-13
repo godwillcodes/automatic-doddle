@@ -112,7 +112,7 @@ export const site = {
  * and the sitemap's lastmod should say the same thing rather than the build
  * time. Bump it when the prose or the record changes — not on every deploy.
  */
-export const aboutDates = { created: '2026-10-06', modified: '2026-10-06' } as const
+export const aboutDates = { created: '2026-10-06', modified: '2026-12-13' } as const
 
 /**
  * When the hand-written copy on / and /contact last actually changed.

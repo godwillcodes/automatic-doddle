@@ -46,6 +46,9 @@ const MODES: Record<string, Mode> = {
   elsewhere: { amp: 0.18, alpha: 0.2, speed: 0.4, sq: 0.5, bias: 0 },
   photographs: { amp: 0.25, alpha: 0.22, speed: 0.5, sq: 0, bias: 0 },
   faq: { amp: 0.12, alpha: 0.16, speed: 0.35, sq: 0, bias: 0 },
+  // Long-form reading: the quietest marked mode, so lines never compete
+  // with body copy.
+  reading: { amp: 0.1, alpha: 0.1, speed: 0.3, sq: 0, bias: 0 },
   contact: { amp: 1, alpha: 0.95, speed: 1.15, sq: 0, bias: 0 },
   footer: { amp: 0.15, alpha: 0.8, speed: 0.3, sq: 0, bias: 0 },
   // Pages without marked sections (articles, references) get a calm field

@@ -627,10 +627,12 @@ export default async function Home() {
             <ol className="timeline">
               {record.map((row) => (
                 <li key={`${row.org}-${row.years}`} className={`${row.current ? 'cur ' : ''}rv`}>
-                  <span className="when">{row.years}</span>
+                  {/* The spaces keep the row's text readable for crawlers and
+                      AI extractors; the grid ignores them. */}
+                  <span className="when">{row.years}</span>{' '}
                   <span className="dot" aria-hidden="true" />
-                  <span className="org">{row.org}</span>
-                  <span className="role">{row.role}</span>
+                  <span className="org">{row.org}</span>{' '}
+                  <span className="role">{row.role}</span>{' '}
                   <span className="where">{row.location}</span>
                 </li>
               ))}
@@ -753,7 +755,6 @@ export default async function Home() {
               <a className="big" href={`mailto:${site.author.email}`}>
                 {site.author.email}
               </a>
-              <br />
               <Link className="b b--g" href="/contact">
                 Contact page{' '}
                 <span className="arr" aria-hidden="true">
